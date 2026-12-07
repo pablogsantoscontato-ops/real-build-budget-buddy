@@ -1,0 +1,104 @@
+{
+  "source": "replit",
+  "project_name": "PC Orçamento v1.0",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Replit static HTML/CSS/JS (6 pages: index, detalhes, historico, notas, sobre, contato)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "None (100% client-side localStorage app)",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "Client-side localStorage only (no server database or record export)",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "None",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "None",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "None",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "external_providers",
+      "source": "jsPDF (installed locally), Google Fonts (Inter + Barlow Condensed)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "None",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "None",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "None",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "None",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "None",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "Static Replit project",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "verification",
+      "source": "Build OK, Vitest 5/5 passed, Playwright verified all 6 routes, flows, dark mode, and mobile layout",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": "None"
+    }
+  ]
+}

@@ -1,23 +1,497 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { AppShell, useApp } from "@/components/AppShell";
+import {
+  CATEGORIAS,
+  COMPATIBILIDADES,
+  COMPATIVEL_OPCOES,
+  CORES,
+  LIMITES_TEXTO,
+  LOJAS,
+  MARCAS,
+  MAX_ORCAMENTO,
+  MAX_PRECO,
+  MAX_QUANTIDADE,
+  PRIORIDADES,
+  RGB_OPCOES,
+  STATUS_OPCOES,
+  calcularResumo,
+  calcularTotalLinhas,
+  centavos,
+  criarLinha,
+  formatarMoedaBRL,
+  getCamposInvalidos,
+  loadHistorico,
+  loadLinhasInicial,
+  mascararMoeda,
+  parseMoedaBRL,
+  saveHistorico,
+  saveLinhas,
+  saveOrcamentoAtual,
+  type ComponenteLinha,
+} from "@/lib/orcamento";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Orçamento PC · Início" },
+      { name: "description", content: "Adicione componentes, defina orçamento máximo e organize sua build de PC em tempo real." },
+      { property: "og:title", content: "Orçamento PC · Início" },
+      { property: "og:description", content: "Adicione componentes, defina orçamento máximo e organize sua build de PC em tempo real." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: IndexPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function IndexPage() {
+  const navigate = useNavigate();
+  const { showToast } = useApp();
+  const [linhas, setLinhas] = useState<ComponenteLinha[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+  const [orcamentoTexto, setOrcamentoTexto] = useState("");
+  const [valoresTexto, setValoresTexto] = useState<Record<number, string>>({});
+  const [camposInvalidos, setCamposInvalidos] = useState<Record<number, Record<string, boolean>>>({});
+
+  useEffect(() => {
+    const iniciais = loadLinhasInicial();
+    setLinhas(iniciais);
+    const textos: Record<number, string> = {};
+    iniciais.forEach((l) => {
+      textos[l.id] = l.valor > 0 ? formatarMoedaBRL(l.valor) : "";
+    });
+    setValoresTexto(textos);
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) saveLinhas(linhas);
+  }, [linhas, hydrated]);
+
+  const orcamentoNumero = useMemo(() => centavos(parseMoedaBRL(orcamentoTexto)), [orcamentoTexto]);
+  const resumo = useMemo(() => calcularResumo(linhas, orcamentoNumero), [linhas, orcamentoNumero]);
+  const allSelected = linhas.length > 0 && linhas.every((l) => l.selecionado);
+
+  const nextId = () => linhas.reduce((max, l) => Math.max(max, l.id), 0) + 1;
+
+  const limparErro = (id: number, campo: string) => {
+    setCamposInvalidos((prev) => {
+      const rowErr = prev[id];
+      if (!rowErr || !rowErr[campo]) return prev;
+      const nextRow = { ...rowErr };
+      delete nextRow[campo];
+      const next = { ...prev };
+      if (Object.keys(nextRow).length === 0) delete next[id];
+      else next[id] = nextRow;
+      return next;
+    });
+  };
+
+  const atualizarCampo = (id: number, campo: keyof ComponenteLinha, valor: string) => {
+    setLinhas((prev) => prev.map((l) => (l.id === id ? { ...l, [campo]: valor } : l)));
+    limparErro(id, campo);
+  };
+
+  const atualizarQuantidade = (id: number, bruto: string) => {
+    let num = parseInt(bruto, 10);
+    if (Number.isNaN(num) || num < 1) num = 1;
+    if (num > MAX_QUANTIDADE) {
+      num = MAX_QUANTIDADE;
+      showToast("⚠️", `Quantidade máxima permitida: ${MAX_QUANTIDADE}`);
+    }
+    setLinhas((prev) => prev.map((l) => (l.id === id ? { ...l, quantidade: num } : l)));
+    limparErro(id, "quantidade");
+  };
+
+  const atualizarValor = (id: number, bruto: string) => {
+    const res = mascararMoeda(bruto, MAX_PRECO);
+    if (res.excedeu) {
+      showToast("⚠️", `Valor máximo permitido: ${formatarMoedaBRL(MAX_PRECO)}`);
+      return;
+    }
+    setValoresTexto((prev) => ({ ...prev, [id]: res.formatado }));
+    setLinhas((prev) => prev.map((l) => (l.id === id ? { ...l, valor: res.numero } : l)));
+    if (res.numero > 0) limparErro(id, "valor");
+  };
+
+  const finalizarValor = (id: number) => {
+    const raw = valoresTexto[id] ?? "";
+    const val = centavos(parseMoedaBRL(raw));
+    setValoresTexto((prev) => ({ ...prev, [id]: raw.trim() === "" ? "" : formatarMoedaBRL(val) }));
+    setLinhas((prev) => prev.map((l) => (l.id === id ? { ...l, valor: val } : l)));
+  };
+
+  const atualizarOrcamento = (bruto: string) => {
+    const res = mascararMoeda(bruto, MAX_ORCAMENTO);
+    if (res.excedeu) {
+      showToast("⚠️", `Valor máximo permitido: ${formatarMoedaBRL(MAX_ORCAMENTO)}`);
+      return;
+    }
+    setOrcamentoTexto(res.formatado);
+  };
+
+  const finalizarOrcamento = () => {
+    if (orcamentoTexto.trim() === "") return;
+    setOrcamentoTexto(formatarMoedaBRL(centavos(parseMoedaBRL(orcamentoTexto))));
+  };
+
+  const adicionarLinha = () => {
+    const id = nextId();
+    setLinhas((prev) => [...prev, criarLinha(id)]);
+    setValoresTexto((prev) => ({ ...prev, [id]: "" }));
+    showToast("➕", "Nova linha adicionada!");
+  };
+
+  const duplicarLinha = (id: number) => {
+    const idx = linhas.findIndex((l) => l.id === id);
+    if (idx === -1) return;
+    const orig = linhas[idx];
+    if (!orig) return;
+    const novoId = nextId();
+    const nova: ComponenteLinha = { ...orig, id: novoId, selecionado: false };
+    const next = [...linhas];
+    next.splice(idx + 1, 0, nova);
+    setLinhas(next);
+    setValoresTexto((prev) => ({ ...prev, [novoId]: nova.valor > 0 ? formatarMoedaBRL(nova.valor) : "" }));
+    showToast("📋", "Linha duplicada!");
+  };
+
+  const excluirLinha = (id: number) => {
+    if (!window.confirm("Excluir esta linha?")) return;
+    setLinhas((prev) => prev.filter((l) => l.id !== id));
+    showToast("🗑️", "Linha excluída!");
+  };
+
+  const excluirSelecionados = () => {
+    const count = linhas.filter((l) => l.selecionado).length;
+    if (count === 0) {
+      showToast("⚠️", "Nenhuma linha selecionada!");
+      return;
+    }
+    if (!window.confirm(`Excluir ${count} linha(s) selecionada(s)?`)) return;
+    setLinhas((prev) => prev.filter((l) => !l.selecionado));
+    showToast("🗑️", `${count} linha(s) excluída(s)!`);
+  };
+
+  const limparTabela = () => {
+    if (linhas.length === 0) {
+      showToast("⚠️", "Tabela já está vazia!");
+      return;
+    }
+    if (!window.confirm("Limpar TODAS as linhas? Esta ação não pode ser desfeita!")) return;
+    setLinhas([]);
+    setCamposInvalidos({});
+    showToast("🧹", "Tabela limpa!");
+  };
+
+  const alternarTodos = () => {
+    if (linhas.length === 0) {
+      showToast("⚠️", "Nenhum item para marcar!");
+      return;
+    }
+    const nextState = !allSelected;
+    setLinhas((prev) => prev.map((l) => ({ ...l, selecionado: nextState })));
+    showToast(nextState ? "☑️" : "⬜", nextState ? "Todos marcados!" : "Todos desmarcados!");
+  };
+
+  const confirmarEnviar = () => {
+    const selecionados = linhas.filter((l) => l.selecionado);
+    const naoSelecionados = linhas.filter((l) => !l.selecionado);
+
+    if (selecionados.length === 0) {
+      showToast("⚠️", "Selecione pelo menos um item para enviar!");
+      return;
+    }
+    if (
+      naoSelecionados.length > 0 &&
+      !window.confirm(
+        `Ainda existem ${naoSelecionados.length} item(ns) não selecionados.\n\nDeseja prosseguir apenas com os ${selecionados.length} selecionado(s)?`,
+      )
+    ) {
+      return;
+    }
+
+    const novosInvalidos: Record<number, Record<string, boolean>> = {};
+    const erros: string[] = [];
+    const nomes: Record<string, string> = {
+      categoria: "Categoria",
+      marca: "Marca",
+      modelo: "Modelo/Nome",
+      compatibilidade: "Compatibilidade",
+      loja: "Loja",
+      quantidade: "Quantidade",
+    };
+
+    selecionados.forEach((l, idx) => {
+      const inv = getCamposInvalidos(l);
+      if (Object.keys(inv).length > 0) {
+        novosInvalidos[l.id] = inv;
+        Object.keys(inv).forEach((campo) => erros.push(`Linha ${idx + 1}: ${nomes[campo] || campo}`));
+      }
+    });
+
+    if (erros.length > 0) {
+      setCamposInvalidos(novosInvalidos);
+      window.alert(`Os seguintes campos obrigatórios estão vazios ou inválidos:\n\n${erros.join("\n")}`);
+      return;
+    }
+
+    const agora = new Date().toISOString();
+    const id = Date.now();
+    const dados = {
+      id,
+      linhas: selecionados.map((l) => ({ ...l, valor: Number(l.valor) || 0 })),
+      orcamentoMaximo: orcamentoNumero,
+      total: calcularTotalLinhas(selecionados),
+      data: agora,
+    };
+
+    saveOrcamentoAtual(dados);
+    const hist = loadHistorico();
+    saveHistorico([dados, ...hist]);
+    showToast("✅", `${selecionados.length} item(ns) enviado(s) para Detalhes!`);
+    setTimeout(() => void navigate({ to: "/detalhes" }), 500);
+  };
+
+  const totalClasse =
+    resumo.orcamento === 0
+      ? "neutro"
+      : resumo.total > resumo.orcamento
+        ? "negativo"
+        : resumo.total <= resumo.orcamento * 0.8
+          ? "positivo"
+          : "neutro";
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <AppShell>
+      <datalist id="dl-categorias">{CATEGORIAS.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-marcas">{MARCAS.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-compat">{COMPATIBILIDADES.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-lojas">{LOJAS.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-rgb">{RGB_OPCOES.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-cores">{CORES.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-prioridades">{PRIORIDADES.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-status">{STATUS_OPCOES.map((o) => <option key={o} value={o} />)}</datalist>
+
+      <section className="welcome-banner">
+        <h1>💻 Monte seu PC dos Sonhos</h1>
+        <p>Adicione componentes, defina orçamento e organize sua build com facilidade.</p>
+        <div className="badge-group">
+          <span className="badge">🛠️ 20+ categorias</span>
+          <span className="badge">📊 Controle financeiro</span>
+          <span className="badge">🔒 Dados locais</span>
+        </div>
+      </section>
+
+      <section className="pc-card">
+        <div className="pc-card-header">
+          <h2>📋 Componentes do PC</h2>
+          <div>
+            <span className="pc-badge">{linhas.length} componentes</span>
+            <span className="badge-selecionados">{resumo.selecionadasCount} selecionados</span>
+            <span className="pc-badge pc-badge-danger">* Obrigatório</span>
+          </div>
+        </div>
+
+        <div className="barra-acoes">
+          <div className="btn-group">
+            <button type="button" className="pc-btn pc-btn-success" onClick={adicionarLinha}>➕ Adicionar Linha</button>
+            <button type="button" className={`btn-toggle ${allSelected ? "marcado" : ""}`} onClick={alternarTodos}>
+              <span>{allSelected ? "⬜" : "☑️"}</span>
+              <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
+            </button>
+            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>🗑️ Excluir Selecionados</button>
+            <button type="button" className="pc-btn pc-btn-warning" onClick={limparTabela}>🗑️ Limpar Tudo</button>
+          </div>
+          <div className="btn-group">
+            <button type="button" className="pc-btn pc-btn-primary" onClick={confirmarEnviar}>
+              ✅ Confirmar e enviar para Detalhes
+            </button>
+          </div>
+        </div>
+
+        <div className="table-wrapper table-wrapper--cards">
+          <table className="pc-table pc-table--wide">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>
+                  <input type="checkbox" className="pc-checkbox" checked={allSelected} onChange={alternarTodos} aria-label="Selecionar todos" />
+                </th>
+                <th>Categoria <span className="obrigatorio">*</span></th>
+                <th>Marca <span className="obrigatorio">*</span></th>
+                <th>Modelo/Nome <span className="obrigatorio">*</span></th>
+                <th>Compatibilidade <span className="obrigatorio">*</span></th>
+                <th>Garantia</th>
+                <th>Loja <span className="obrigatorio">*</span></th>
+                <th>Link</th>
+                <th>RGB</th>
+                <th>Cor</th>
+                <th>Qtd <span className="obrigatorio">*</span></th>
+                <th>Valor R$</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Data Compra</th>
+                <th>Observações</th>
+                <th>Compatível?</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {linhas.length === 0 ? (
+                <tr>
+                  <td colSpan={19} data-full="true" className="py-10 text-center text-muted-foreground">
+                    🖥️ Nenhum componente adicionado. Clique em "Adicionar Linha" para começar.
+                  </td>
+                </tr>
+              ) : (
+                linhas.map((l, idx) => {
+                  const inv = camposInvalidos[l.id] || {};
+                  return (
+                    <tr key={l.id} className={l.selecionado ? "selecionado" : ""}>
+                      <td data-label="Item" className="text-center font-semibold text-muted-foreground">{idx + 1}</td>
+                      <td className="text-center">
+                        <input
+                          type="checkbox"
+                          className="pc-checkbox"
+                          checked={l.selecionado}
+                          onChange={() => setLinhas((prev) => prev.map((r) => (r.id === l.id ? { ...r, selecionado: !r.selecionado } : r)))}
+                          aria-label={`Selecionar item ${idx + 1}`}
+                        />
+                      </td>
+                      <td data-label="Categoria">
+                        <input type="text" list="dl-categorias" value={l.categoria} onChange={(e) => atualizarCampo(l.id, "categoria", e.target.value)} placeholder="Digite ou selecione..." className={`pc-input ${inv["categoria"] ? "invalido" : ""}`} />
+                      </td>
+                      <td data-label="Marca">
+                        <input type="text" list="dl-marcas" value={l.marca} onChange={(e) => atualizarCampo(l.id, "marca", e.target.value)} placeholder="Digite ou selecione..." className={`pc-input ${inv["marca"] ? "invalido" : ""}`} />
+                      </td>
+                      <td data-label="Modelo / Nome" data-full="true" className="col-wide">
+                        <input type="text" value={l.modelo} maxLength={LIMITES_TEXTO["modelo"]} onChange={(e) => atualizarCampo(l.id, "modelo", e.target.value)} placeholder="Ex: Ryzen 5 5600" className={`pc-input ${inv["modelo"] ? "invalido" : ""}`} />
+                      </td>
+                      <td data-label="Compatibilidade">
+                        <input type="text" list="dl-compat" value={l.compatibilidade} onChange={(e) => atualizarCampo(l.id, "compatibilidade", e.target.value)} placeholder="Digite ou selecione..." className={`pc-input ${inv["compatibilidade"] ? "invalido" : ""}`} />
+                      </td>
+                      <td data-label="Garantia">
+                        <input type="text" value={l.garantia} maxLength={LIMITES_TEXTO["garantia"]} onChange={(e) => atualizarCampo(l.id, "garantia", e.target.value)} placeholder="Ex: 12 meses" className="pc-input" />
+                      </td>
+                      <td data-label="Loja">
+                        <input type="text" list="dl-lojas" value={l.loja} onChange={(e) => atualizarCampo(l.id, "loja", e.target.value)} placeholder="Digite ou selecione..." className={`pc-input ${inv["loja"] ? "invalido" : ""}`} />
+                      </td>
+                      <td data-label="Link" data-full="true" className="col-wide">
+                        <input type="text" value={l.link} maxLength={LIMITES_TEXTO["link"]} onChange={(e) => atualizarCampo(l.id, "link", e.target.value)} placeholder="https://..." className="pc-input" />
+                      </td>
+                      <td data-label="RGB">
+                        <input type="text" list="dl-rgb" value={l.rgb} maxLength={LIMITES_TEXTO["rgb"]} onChange={(e) => atualizarCampo(l.id, "rgb", e.target.value)} placeholder="Selecione..." className="pc-input" />
+                      </td>
+                      <td data-label="Cor">
+                        <input type="text" list="dl-cores" value={l.cor} maxLength={LIMITES_TEXTO["cor"]} onChange={(e) => atualizarCampo(l.id, "cor", e.target.value)} placeholder="Digite ou selecione..." className="pc-input" />
+                      </td>
+                      <td data-label="Qtd">
+                        <input type="number" min={1} max={MAX_QUANTIDADE} value={l.quantidade} onChange={(e) => atualizarQuantidade(l.id, e.target.value)} className={`pc-input ${inv["quantidade"] ? "invalido" : ""}`} />
+                      </td>
+                      <td data-label="Valor (R$)">
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          autoComplete="off"
+                          value={valoresTexto[l.id] ?? (l.valor > 0 ? formatarMoedaBRL(l.valor) : "")}
+                          onChange={(e) => atualizarValor(l.id, e.target.value)}
+                          onBlur={() => finalizarValor(l.id)}
+                          placeholder="R$ 0,00"
+                          className={`pc-input input-money ${inv["valor"] ? "invalido" : ""}`}
+                        />
+                      </td>
+                      <td data-label="Prioridade">
+                        <input type="text" list="dl-prioridades" value={l.prioridade} onChange={(e) => atualizarCampo(l.id, "prioridade", e.target.value)} placeholder="Selecione..." className="pc-input" />
+                      </td>
+                      <td data-label="Status">
+                        <input type="text" list="dl-status" value={l.status} maxLength={LIMITES_TEXTO["status"]} onChange={(e) => atualizarCampo(l.id, "status", e.target.value)} placeholder="Selecione..." className="pc-input" />
+                      </td>
+                      <td data-label="Data da compra">
+                        <input type="date" value={l.dataCompra} onChange={(e) => atualizarCampo(l.id, "dataCompra", e.target.value)} className="pc-input" />
+                      </td>
+                      <td data-label="Observações" data-full="true" className="col-wide">
+                        <input type="text" value={l.observacoes} maxLength={LIMITES_TEXTO["observacoes"]} onChange={(e) => atualizarCampo(l.id, "observacoes", e.target.value)} placeholder="Obs..." className="pc-input" />
+                      </td>
+                      <td data-label="Compatível?">
+                        <select value={l.compativel} onChange={(e) => atualizarCampo(l.id, "compativel", e.target.value)} className="pc-select">
+                          <option value="">Selecione...</option>
+                          {COMPATIVEL_OPCOES.map((op) => (
+                            <option key={op} value={op}>{op === "Analisar com IA" ? `🤖 ${op}` : op}</option>
+                          ))}
+                        </select>
+                      </td>
+                      <td data-label="Ações" data-full="true">
+                        <div className="row-actions">
+                          <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={() => duplicarLinha(l.id)} aria-label="Duplicar linha">📋</button>
+                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirLinha(l.id)} aria-label="Excluir linha">✕</button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-5 border-t-2 border-border pt-5">
+          <div className="orcamento-container">
+            <label>
+              💰 Orçamento Máximo:
+              <input
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={orcamentoTexto}
+                onChange={(e) => atualizarOrcamento(e.target.value)}
+                onBlur={finalizarOrcamento}
+                placeholder="Ex: R$ 3.000,00"
+                className="pc-input input-money"
+              />
+            </label>
+            <button type="button" className="pc-btn pc-btn-primary" onClick={confirmarEnviar}>
+              ✅ Confirmar e enviar para Detalhes
+            </button>
+          </div>
+
+          <div className="resumo-grid">
+            <div className="resumo-item">
+              <div className="label">
+                {resumo.selecionadasCount > 0
+                  ? `💰 Total Atual · ${resumo.selecionadasCount} selecionado${resumo.selecionadasCount > 1 ? "s" : ""}`
+                  : "💰 Total Atual"}
+              </div>
+              <div className={`valor ${totalClasse}`}>{formatarMoedaBRL(resumo.total)}</div>
+            </div>
+            <div className="resumo-item">
+              <div className="label">📊 Orçamento Máximo</div>
+              <div className="valor">{formatarMoedaBRL(resumo.orcamento)}</div>
+            </div>
+            <div className="resumo-item">
+              <div className="label">✅ Sobrou</div>
+              <div className={`valor ${resumo.orcamento === 0 ? "neutro" : resumo.sobrou >= 0 ? (resumo.sobrou <= resumo.orcamento * 0.1 ? "neutro" : "positivo") : "negativo"}`}>
+                {resumo.orcamento === 0
+                  ? "⚠️ R$ 0,00"
+                  : resumo.sobrou >= 0
+                    ? `${resumo.sobrou <= resumo.orcamento * 0.1 ? "⚠️" : "✅"} ${formatarMoedaBRL(resumo.sobrou)}`
+                    : "❌ R$ 0,00"}
+              </div>
+            </div>
+            <div className="resumo-item">
+              <div className="label">⚠️ Passou</div>
+              <div className={`valor ${resumo.orcamento === 0 ? "neutro" : resumo.passou > 0 ? "negativo" : "positivo"}`}>
+                {resumo.orcamento === 0
+                  ? "⚠️ R$ 0,00"
+                  : resumo.passou > 0
+                    ? `❌ ${formatarMoedaBRL(resumo.passou)}`
+                    : "✅ R$ 0,00"}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </AppShell>
   );
 }
