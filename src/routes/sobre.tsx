@@ -1,5 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AppShell } from "@/components/AppShell";
+import {
+  ArrowRight,
+  Award,
+  BarChart3,
+  Cpu,
+  FileDown,
+  FileText,
+  HelpCircle,
+  History,
+  Home,
+  Info,
+  Layers,
+  Mail,
+  Moon,
+  NotebookPen,
+  RefreshCw,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
+import { AppShell, PageBanner } from "@/components/AppShell";
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -16,50 +37,51 @@ export const Route = createFileRoute("/sobre")({
 });
 
 const PAGINAS = [
-  { icon: "🏠", title: "Início", desc: "Página principal onde você adiciona e gerencia todos os componentes do seu PC.", badge: "📝 Cadastro de componentes" },
-  { icon: "📄", title: "Detalhes", desc: "Visualize seu orçamento completo em tabela organizada e exporte em PDF ou TXT.", badge: "📊 Análise e exportação" },
-  { icon: "📜", title: "Histórico", desc: "Consulte todos os orçamentos confirmados, visualize detalhes e recupere builds antigas.", badge: "🔄 Recuperação" },
-  { icon: "📝", title: "Notas", desc: "Bloco de notas com salvamento automático, limite de 2000 caracteres e exportação.", badge: "📝 Anotações" },
-  { icon: "ℹ️", title: "Sobre", desc: "Informações sobre o sistema, funcionalidades, novidades e perguntas frequentes.", badge: "📖 Informações" },
-  { icon: "📧", title: "Contato", desc: "Canais de atendimento e formulário para enviar dúvidas, sugestões ou feedback.", badge: "💬 Suporte" },
+  { Icon: Home, title: "Início", desc: "Adicione, edite e valide todos os componentes da sua workstation.", badge: "Cadastro" },
+  { Icon: FileText, title: "Detalhes", desc: "Visualize o orçamento consolidado e exporte relatórios em PDF ou TXT.", badge: "Exportação" },
+  { Icon: History, title: "Histórico", desc: "Consulte propostas confirmadas e restaure builds antigas em um clique.", badge: "Recuperação" },
+  { Icon: NotebookPen, title: "Notas", desc: "Bloco de notas técnico com salvamento automático e limite de 2000 caracteres.", badge: "Anotações" },
+  { Icon: Info, title: "Sobre", desc: "Visão geral da plataforma, novidades, recursos e perguntas frequentes.", badge: "Documentação" },
+  { Icon: Mail, title: "Contato", desc: "Canais de atendimento e formulário validado para suporte e feedback.", badge: "Suporte" },
 ];
 
 const FEATURES = [
-  { icon: "📦", title: "Gerenciamento", desc: "Adicione, edite e remova componentes com categoria, marca, modelo e compatibilidade." },
-  { icon: "📊", title: "Cálculos em Tempo Real", desc: "Veja o total, quanto sobrou ou passou do orçamento atualizados instantaneamente." },
-  { icon: "📄", title: "Exportação Profissional", desc: "Gere orçamentos completos nos formatos PDF ou TXT com todos os detalhes." },
-  { icon: "📜", title: "Histórico Automático", desc: "Todos os orçamentos criados são salvos automaticamente no navegador." },
-  { icon: "📝", title: "Bloco de Notas", desc: "Anote ideias e especificações com salvamento automático e exportação." },
-  { icon: "🔒", title: "100% Local", desc: "Tudo fica armazenado localmente no seu navegador com privacidade." },
-  { icon: "🌙", title: "Tema Escuro/Claro", desc: "Interface adaptável para seu conforto visual com alternância de tema." },
-  { icon: "📱", title: "Responsivo", desc: "Funciona perfeitamente em computadores, tablets e smartphones." },
-  { icon: "🔄", title: "Recuperação de Dados", desc: "Recupere orçamentos antigos do histórico com um clique." },
+  { Icon: Layers, title: "Gerenciamento Completo", desc: "Cadastre categoria, marca, modelo, compatibilidade, loja, garantia e observações." },
+  { Icon: BarChart3, title: "Cálculos em Tempo Real", desc: "Acompanhe total, saldo disponível, excedente e percentual de uso instantaneamente." },
+  { Icon: FileDown, title: "Exportação Profissional", desc: "Gere documentos prontos em PDF ou TXT com todos os detalhes técnicos." },
+  { Icon: History, title: "Histórico Automático", desc: "Todas as propostas confirmadas ficam salvas no histórico local." },
+  { Icon: NotebookPen, title: "Bloco de Notas", desc: "Anote especificações técnicas com salvamento automático e exportação." },
+  { Icon: ShieldCheck, title: "Privacidade Local", desc: "Seus dados permanecem armazenados localmente no seu navegador." },
+  { Icon: Moon, title: "Tema Claro e Escuro", desc: "Interface de alto contraste adaptada para longas sessões de trabalho." },
+  { Icon: Smartphone, title: "Layout Responsivo", desc: "Experiência fluida em desktops, tablets e smartphones." },
+  { Icon: RefreshCw, title: "Recuperação Rápida", desc: "Restaure qualquer orçamento anterior para o editor principal." },
 ];
 
 const FAQS = [
-  { icon: "🔒", q: "Meus dados ficam seguros?", a: "Sim! O Orçamento PC funciona no seu navegador e salva tudo localmente no localStorage." },
-  { icon: "📄", q: "Como faço para exportar meu orçamento?", a: "Na página de Detalhes, selecione os itens desejados e clique em Exportar PDF ou Gerar Orçamento." },
-  { icon: "🗑️", q: "Posso apagar um orçamento do histórico?", a: "Sim! Na página de Histórico, selecione os itens e clique em Excluir Selecionados ou Limpar Tudo." },
-  { icon: "📝", q: "O que posso fazer na página de Notas?", a: "Anotar ideias e especificações com limite de 2000 caracteres, salvamento automático e exportação em PDF/TXT." },
-  { icon: "📱", q: "Funciona no celular?", a: "Sim! O layout é totalmente responsivo e transforma a tabela em cartões fáceis de editar no celular." },
-  { icon: "🆓", q: "O sistema é gratuito?", a: "Sim! O Orçamento PC é totalmente gratuito para uso pessoal ou profissional." },
+  { q: "Meus dados ficam seguros?", a: "Sim. O Orçamento PC salva todas as configurações localmente no navegador (localStorage)." },
+  { q: "Como faço para exportar meu orçamento?", a: "Na página Detalhes, selecione os itens desejados e clique em Exportar PDF ou Gerar Orçamento." },
+  { q: "Posso apagar um orçamento do histórico?", a: "Sim. Na página Histórico, selecione os itens e clique em Excluir Selecionados ou Limpar Tudo." },
+  { q: "O que posso fazer na página de Notas?", a: "Registrar ideias e especificações com limite de 2000 caracteres, salvamento automático e exportação em PDF/TXT." },
+  { q: "Funciona no celular?", a: "Sim. O layout transforma a tabela em cartões estruturados para edição confortável em telas menores." },
+  { q: "O sistema é gratuito?", a: "Sim. O Orçamento PC é totalmente gratuito para uso pessoal ou profissional." },
 ];
 
 function SobrePage() {
   return (
     <AppShell narrow withFooter>
-      <section className="welcome-banner">
-        <h1>ℹ️ Sobre o Orçamento PC</h1>
-        <p>Uma ferramenta moderna e intuitiva para criar, gerenciar e exportar orçamentos de computadores de forma profissional.</p>
-        <div className="badge-group">
-          <span className="badge">🖥️ Montagem de PC</span>
-          <span className="badge">📊 Controle Financeiro</span>
-          <span className="badge">🔒 100% Local</span>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Sobre a Plataforma"
+        title="Precisão técnica para orçamentos de hardware"
+        description="Uma ferramenta corporativa para especificar, controlar custos e exportar propostas de computadores com clareza."
+        badges={[
+          { icon: <Cpu className="h-3.5 w-3.5" />, label: "Montagem profissional" },
+          { icon: <TrendingUp className="h-3.5 w-3.5" />, label: "Controle financeiro" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "100% Local" },
+        ]}
+      />
 
       <section className="pc-card">
-        <h2>🎯 O que é o Orçamento PC?</h2>
+        <h2><Info className="h-5 w-5 text-[var(--accent-brand)]" /> O que é o Orçamento PC?</h2>
         <p className="mt-3 text-muted-foreground">
           O <strong className="text-foreground">Orçamento PC</strong> facilita a criação de orçamentos detalhados para montagem de computadores. Adicione todos os componentes, defina valores e quantidades e acompanhe o total em tempo real com validação, exportação em PDF/TXT e histórico automático.
         </p>
@@ -68,24 +90,24 @@ function SobrePage() {
       <section className="pc-card novidades">
         <div className="novidades-topo">
           <div>
-            <h2>🆕 Novidades</h2>
+            <h2><Sparkles className="h-5 w-5 text-[var(--accent-brand)]" /> Novidades</h2>
             <p className="text-sm text-muted-foreground">As principais melhorias desta versão, organizadas por área.</p>
           </div>
           <span className="novidades-selo">Atualização</span>
         </div>
 
         <div className="novidades-grupo">
-          <h3><span>📊</span> Valores e cálculos</h3>
+          <h3>Valores e cálculos</h3>
           <div className="novidades-grid">
             <div className="novidade">
-              <span className="novidade-icone">💰</span>
+              <span className="novidade-icone"><TrendingUp className="h-5 w-5 text-[var(--accent-brand)]" /></span>
               <div>
                 <h4 className="font-bold">Campos de valor em tempo real <span className="novidade-tag">Novo</span></h4>
                 <p className="text-sm text-muted-foreground">Formatação em reais enquanto você digita com separador de milhar e precisão em centavos.</p>
               </div>
             </div>
             <div className="novidade">
-              <span className="novidade-icone">🛡️</span>
+              <span className="novidade-icone"><ShieldCheck className="h-5 w-5 text-[var(--accent-brand)]" /></span>
               <div>
                 <h4 className="font-bold">Limites de valores e texto <span className="novidade-tag">Novo</span></h4>
                 <p className="text-sm text-muted-foreground">Peças até R$ 99.999,99, orçamento até R$ 999.999,99, quantidade até 99 e limites por campo.</p>
@@ -95,10 +117,10 @@ function SobrePage() {
         </div>
 
         <div className="novidades-grupo">
-          <h3><span>🧩</span> Compatibilidade</h3>
+          <h3>Compatibilidade</h3>
           <div className="novidades-grid">
             <div className="novidade">
-              <span className="novidade-icone">🤖</span>
+              <span className="novidade-icone"><Cpu className="h-5 w-5 text-[var(--accent-brand)]" /></span>
               <div>
                 <h4 className="font-bold">Opção “Analisar com IA” <span className="novidade-tag">Novo</span></h4>
                 <p className="text-sm text-muted-foreground">Sinalize peças para análise de compatibilidade por IA; a marcação aparece nos detalhes, histórico e exportações.</p>
@@ -109,11 +131,11 @@ function SobrePage() {
       </section>
 
       <section className="pc-card">
-        <h2>📚 Páginas do Sistema</h2>
+        <h2><Layers className="h-5 w-5 text-[var(--accent-brand)]" /> Páginas do Sistema</h2>
         <div className="paginas-grid mt-4">
-          {PAGINAS.map((p) => (
+          {PAGINAS.map(({ Icon, ...p }) => (
             <div key={p.title} className="pagina-item">
-              <span className="icon">{p.icon}</span>
+              <span className="icon text-[var(--on-accent)]"><Icon className="h-5 w-5" /></span>
               <h4 className="font-bold">{p.title}</h4>
               <p className="text-sm text-muted-foreground">{p.desc}</p>
               <span className="badge-page">{p.badge}</span>
@@ -123,11 +145,11 @@ function SobrePage() {
       </section>
 
       <section className="pc-card">
-        <h2>⚡ Funcionalidades</h2>
+        <h2><BarChart3 className="h-5 w-5 text-[var(--accent-brand)]" /> Funcionalidades</h2>
         <div className="features-grid mt-4">
-          {FEATURES.map((f) => (
+          {FEATURES.map(({ Icon, ...f }) => (
             <div key={f.title} className="feature">
-              <span className="icon">{f.icon}</span>
+              <span className="icon text-[var(--on-accent)]"><Icon className="h-5 w-5" /></span>
               <h4 className="font-bold">{f.title}</h4>
               <p className="mt-1 text-sm text-muted-foreground">{f.desc}</p>
             </div>
@@ -136,42 +158,41 @@ function SobrePage() {
       </section>
 
       <section className="pc-card">
-        <h2>❓ Perguntas Frequentes</h2>
+        <h2><HelpCircle className="h-5 w-5 text-[var(--accent-brand)]" /> Perguntas Frequentes</h2>
         <div className="mt-3 divide-y divide-border">
           {FAQS.map((item) => (
             <div key={item.q} className="py-3.5">
-              <div className="flex items-center gap-2.5 text-base font-semibold">
-                <span>{item.icon}</span>
-                <span>{item.q}</span>
-              </div>
-              <p className="mt-1 pl-8 text-sm text-muted-foreground">{item.a}</p>
+              <div className="text-base font-semibold">{item.q}</div>
+              <p className="mt-1 text-sm text-muted-foreground">{item.a}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="pc-card border-2 border-[var(--accent-brand)] text-center">
-        <span className="mb-2 block text-4xl">💜</span>
+        <Award className="mx-auto mb-3 h-10 w-10 text-[var(--accent-brand)]" />
         <h2 className="justify-center">Créditos</h2>
-        <p className="mt-2 text-base">Feito por <strong>Pablo Gonçalves Santos</strong></p>
-        <p className="text-sm text-muted-foreground">com a ajuda do <strong>Claude</strong> e do <strong>DeepSeek</strong> 🚀</p>
+        <p className="mt-2 text-base font-medium">
+          Feito por <strong>Pablo Santos</strong> com ajuda do <strong>Lovable</strong>
+        </p>
         <div className="mt-3 flex flex-wrap justify-center gap-2">
-          <span className="badge-tech primary">🧠 Claude + DeepSeek</span>
-          <span className="badge-tech">🎨 Design Garage</span>
-          <span className="badge-tech">⚡ LocalStorage</span>
-          <span className="badge-tech">📄 jsPDF</span>
+          <span className="badge-tech primary">Lovable</span>
+          <span className="badge-tech">Design Corporativo</span>
+          <span className="badge-tech">LocalStorage</span>
+          <span className="badge-tech">jsPDF</span>
         </div>
         <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">© 2026 Orçamento PC · Versão 1.0</p>
       </section>
 
       <div className="py-4 text-center">
-        <Link to="/" className="pc-btn pc-btn-accent px-8 py-3.5 text-base">
-          🚀 Começar a montar seu PC agora
+        <Link to="/" className="pc-btn pc-btn-accent px-8 py-3.5 text-sm">
+          <span>Começar a montar seu PC agora</span>
+          <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
 
       <footer className="pc-footer">
-        Feito por <strong>Pablo Gonçalves Santos</strong>, <strong>Claude</strong> e <strong>DeepSeek</strong>
+        Feito por <strong>Pablo Santos</strong> com ajuda do <strong>Lovable</strong>
       </footer>
     </AppShell>
   );

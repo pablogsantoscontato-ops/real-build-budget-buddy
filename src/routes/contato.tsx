@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Clock, Globe, Lock, Mail, MessageSquare, Send, ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { AppShell, useApp } from "@/components/AppShell";
+import { AppShell, PageBanner, useApp } from "@/components/AppShell";
 import { STORAGE_KEYS, type ContatoMensagem } from "@/lib/orcamento";
 
 export const Route = createFileRoute("/contato")({
@@ -59,54 +60,56 @@ function ContatoPage() {
 
   return (
     <AppShell narrow>
-      <section className="welcome-banner">
-        <h1>📧 Entre em contato</h1>
-        <p>Dúvidas, sugestões ou feedback? Estamos aqui para ajudar você a montar o PC dos seus sonhos.</p>
-        <div className="badge-group">
-          <span className="badge">💬 Atendimento rápido</span>
-          <span className="badge">🔒 Dados seguros</span>
-          <span className="badge">📱 Resposta em até 24h</span>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Atendimento & Suporte"
+        title="Entre em contato"
+        description="Dúvidas técnicas, sugestões ou feedback? Nossa equipe está disponível para ajudar no planejamento da sua infraestrutura."
+        badges={[
+          { icon: <MessageSquare className="h-3.5 w-3.5" />, label: "Atendimento rápido" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Dados seguros" },
+          { icon: <Clock className="h-3.5 w-3.5" />, label: "Resposta em até 24h" },
+        ]}
+      />
 
       <div className="contact-grid">
         <section className="pc-card mb-0">
-          <h2 className="mb-4">📬 Informações</h2>
+          <h2 className="mb-4"><Mail className="h-5 w-5 text-[var(--accent-brand)]" /> Canais de Atendimento</h2>
           <div className="contact-item">
-            <span className="icon">✉️</span>
+            <span className="icon text-[var(--on-accent)]"><Mail className="h-5 w-5" /></span>
             <div className="info">
               <div className="label">E-mail</div>
               <div className="value"><a href="mailto:contato@orcamentopc.com">contato@orcamentopc.com</a></div>
             </div>
           </div>
           <div className="contact-item">
-            <span className="icon">🐦</span>
+            <span className="icon text-[var(--on-accent)]"><Globe className="h-5 w-5" /></span>
             <div className="info">
               <div className="label">Twitter</div>
               <div className="value"><a href="#twitter">@orcamento_pc</a></div>
             </div>
           </div>
           <div className="contact-item">
-            <span className="icon">💬</span>
+            <span className="icon text-[var(--on-accent)]"><MessageSquare className="h-5 w-5" /></span>
             <div className="info">
               <div className="label">Discord</div>
               <div className="value"><a href="#discord">discord.gg/orcamentopc</a></div>
             </div>
           </div>
           <div className="contact-item">
-            <span className="icon">📱</span>
+            <span className="icon text-[var(--on-accent)]"><Send className="h-5 w-5" /></span>
             <div className="info">
               <div className="label">Telegram</div>
               <div className="value"><a href="#telegram">@orcamento_pc</a></div>
             </div>
           </div>
-          <div className="info-box">
-            ⏰ <strong>Atendimento:</strong> Segunda a Sexta, 9h às 18h
+          <div className="info-box flex items-center justify-center gap-2">
+            <Clock className="h-4 w-4 text-[var(--accent-brand)]" />
+            <span><strong>Atendimento:</strong> Segunda a Sexta, 9h às 18h</span>
           </div>
         </section>
 
         <section className="pc-card mb-0">
-          <h2 className="mb-4">✉️ Envie uma mensagem</h2>
+          <h2 className="mb-4"><Send className="h-5 w-5 text-[var(--accent-brand)]" /> Envie uma mensagem</h2>
           <form onSubmit={handleSubmit}>
             <div className="form-group">
               <label htmlFor="nome">
@@ -137,10 +140,14 @@ function ContatoPage() {
               <textarea id="mensagem" value={mensagem} onChange={(e) => setMensagem(e.target.value)} maxLength={LIMITES.mensagem} placeholder="Descreva sua mensagem..." required rows={5} className={`pc-textarea w-full ${mensagem.length >= LIMITES.mensagem ? "invalido" : ""}`} />
             </div>
             <button type="submit" className="btn-submit" disabled={enviando}>
-              {enviando ? "⏳ Enviando..." : "📤 Enviar mensagem"}
+              <Send className="h-4 w-4" />
+              <span>{enviando ? "Enviando..." : "Enviar mensagem"}</span>
             </button>
           </form>
-          <div className="security-box">🔒 Suas informações são seguras e salvas localmente no navegador.</div>
+          <div className="security-box flex items-center justify-center gap-2">
+            <Lock className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
+            <span>Suas informações são seguras e salvas localmente no navegador.</span>
+          </div>
         </section>
       </div>
     </AppShell>

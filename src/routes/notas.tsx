@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Copy, FileDown, FileText, NotebookPen, Save, ShieldCheck, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppShell, useApp } from "@/components/AppShell";
+import { AppShell, PageBanner, useApp } from "@/components/AppShell";
 import { ExportPreview } from "@/components/ExportPreview";
 import { copiarTextoClipboard, exportarPDFNota, gerarNotaTexto } from "@/lib/export-utils";
 import { LIMITE_NOTAS, STORAGE_KEYS } from "@/lib/orcamento";
@@ -22,15 +23,15 @@ export const Route = createFileRoute("/notas")({
 function NotasPage() {
   const { showToast } = useApp();
   const [texto, setTexto] = useState("");
-  const [status, setStatus] = useState("💾 Salvo");
+  const [status, setStatus] = useState("Salvo");
   const [textoExportado, setTextoExportado] = useState<string | null>(null);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.notas);
     if (saved !== null) setTexto(saved);
-    setStatus("💾 Carregado");
-    const t = setTimeout(() => setStatus("💾 Salvo"), 900);
+    setStatus("Carregado");
+    const t = setTimeout(() => setStatus("Salvo"), 900);
     return () => clearTimeout(t);
   }, []);
 
@@ -41,11 +42,11 @@ function NotasPage() {
       return;
     }
     setTexto(val);
-    setStatus("⏳ Salvando...");
+    setStatus("Salvando...");
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     saveTimerRef.current = setTimeout(() => {
       localStorage.setItem(STORAGE_KEYS.notas, val);
-      setStatus("💾 Salvo");
+      setStatus("Salvo");
     }, 400);
   };
 
@@ -94,7 +95,7 @@ function NotasPage() {
     setTexto("");
     localStorage.removeItem(STORAGE_KEYS.notas);
     setTextoExportado(null);
-    setStatus("🗑️ Excluída");
+    setStatus("Excluída");
     showToast("🗑️", "Nota excluída com sucesso!");
   };
 
@@ -102,30 +103,46 @@ function NotasPage() {
 
   return (
     <AppShell narrow>
-      <section className="welcome-banner">
-        <h1>📝 Bloco de Notas</h1>
-        <p>Anote suas ideias, especificações técnicas ou qualquer informação importante sobre seu PC.</p>
-        <div className="badge-group">
-          <span className="badge">📝 Até {LIMITE_NOTAS} caracteres</span>
-          <span className="badge">💾 Salvo automaticamente</span>
-          <span className="badge">🔒 Dados locais</span>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Documentação Técnica"
+        title="Bloco de Notas"
+        description="Registre especificações, observações de fornecedores e requisitos técnicos com salvamento automático."
+        badges={[
+          { icon: <NotebookPen className="h-3.5 w-3.5" />, label: `Até ${LIMITE_NOTAS} caracteres` },
+          { icon: <Save className="h-3.5 w-3.5" />, label: "Salvamento automático" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Dados locais" },
+        ]}
+      />
 
       <section className="pc-card">
         <div className="nota-header">
           <div className="info">
-            <span>📝 Notas</span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
+              <NotebookPen className="h-3.5 w-3.5 text-[var(--accent-brand)]" />
+              Notas
+            </span>
             <span className={`contador ${nearLimit ? "limite" : ""}`}>
               {texto.length} / {LIMITE_NOTAS}
             </span>
             <span>{status}</span>
           </div>
           <div className="btn-group-acoes">
-            <button type="button" className="pc-btn pc-btn-accent pc-btn-sm" onClick={handleCopiar}>📋 Copiar</button>
-            <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={handleGerarTexto}>📝 Gerar Texto</button>
-            <button type="button" className="pc-btn pc-btn-recuperar pc-btn-sm" onClick={handleExportarPDF}>📄 Exportar PDF</button>
-            <button type="button" className="pc-btn pc-btn-outline-light pc-btn-sm" onClick={handleExcluir}>🗑️ Excluir</button>
+            <button type="button" className="pc-btn pc-btn-accent pc-btn-sm" onClick={handleCopiar}>
+              <Copy className="h-3.5 w-3.5" />
+              Copiar
+            </button>
+            <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={handleGerarTexto}>
+              <FileText className="h-3.5 w-3.5" />
+              Gerar Texto
+            </button>
+            <button type="button" className="pc-btn pc-btn-recuperar pc-btn-sm" onClick={handleExportarPDF}>
+              <FileDown className="h-3.5 w-3.5" />
+              Exportar PDF
+            </button>
+            <button type="button" className="pc-btn pc-btn-outline-light pc-btn-sm" onClick={handleExcluir}>
+              <Trash2 className="h-3.5 w-3.5" />
+              Excluir
+            </button>
           </div>
         </div>
 
@@ -148,8 +165,8 @@ function NotasPage() {
               />
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-secondary px-4 py-2.5 text-xs text-muted-foreground">
-              <span>💡 Use a barra de rolagem para navegar pelo texto</span>
-              <span>🔄 Salvo automaticamente</span>
+              <span>Use a barra de rolagem para navegar por textos longos</span>
+              <span>Salvo automaticamente no navegador</span>
             </div>
           </>
         )}

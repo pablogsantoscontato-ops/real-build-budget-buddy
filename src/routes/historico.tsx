@@ -1,6 +1,22 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import {
+  ArrowLeft,
+  CheckSquare,
+  Clock,
+  Eye,
+  FileDown,
+  FileText,
+  History,
+  Inbox,
+  RefreshCw,
+  RotateCcw,
+  ShieldCheck,
+  Square,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useEffect, useState } from "react";
-import { AppShell, useApp } from "@/components/AppShell";
+import { AppShell, PageBanner, useApp } from "@/components/AppShell";
 import { ExportPreview } from "@/components/ExportPreview";
 import { exportarPDFHistorico, gerarHistoricoTexto } from "@/lib/export-utils";
 import {
@@ -162,19 +178,23 @@ function HistoricoPage() {
 
   return (
     <AppShell>
-      <section className="welcome-banner">
-        <h1>📜 Histórico de Orçamentos</h1>
-        <p>Visualize, recupere e gerencie todos os orçamentos salvos do seu PC.</p>
-        <div className="badge-group">
-          <span className="badge">📊 Análise histórica</span>
-          <span className="badge">🔄 Recuperação rápida</span>
-          <span className="badge">🔒 Dados locais</span>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Registro de Propostas"
+        title="Histórico de Orçamentos"
+        description="Consulte versões anteriores, compare custos e restaure qualquer configuração diretamente para o editor."
+        badges={[
+          { icon: <Clock className="h-3.5 w-3.5" />, label: "Registro automático" },
+          { icon: <RefreshCw className="h-3.5 w-3.5" />, label: "Recuperação imediata" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Dados locais" },
+        ]}
+      />
 
       <section className="pc-card">
         <div className="pc-card-header">
-          <h2>📋 Orçamentos Salvos</h2>
+          <h2>
+            <History className="h-5 w-5 text-[var(--accent-brand)]" />
+            Orçamentos Salvos
+          </h2>
           <div>
             <span className="pc-badge">{historico.length} orçamento{historico.length === 1 ? "" : "s"}</span>
             <span className="badge-selecionados">{selecionadosCount} selecionados</span>
@@ -184,26 +204,44 @@ function HistoricoPage() {
         <div className="barra-acoes">
           <div className="btn-group">
             <button type="button" className={`btn-toggle ${allSelected ? "marcado" : ""}`} onClick={alternarTodos}>
-              <span>{allSelected ? "⬜" : "☑️"}</span>
+              {allSelected ? <Square className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
               <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
             </button>
-            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>🗑️ Excluir Selecionados</button>
-            <button type="button" className="pc-btn pc-btn-warning" onClick={limparHistorico}>🗑️ Limpar Tudo</button>
+            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>
+              <Trash2 className="h-3.5 w-3.5" />
+              Excluir Selecionados
+            </button>
+            <button type="button" className="pc-btn pc-btn-warning" onClick={limparHistorico}>
+              <RotateCcw className="h-3.5 w-3.5" />
+              Limpar Tudo
+            </button>
           </div>
           <div className="btn-group">
-            <button type="button" className="pc-btn pc-btn-success" onClick={handleExportarPDF}>📄 Exportar PDF</button>
-            <button type="button" className="pc-btn pc-btn-primary" onClick={handleGerarTexto}>📝 Gerar Texto</button>
-            <button type="button" className="pc-btn pc-btn-recuperar" onClick={recuperarSelecionado}>🔄 Recuperar</button>
+            <button type="button" className="pc-btn pc-btn-success" onClick={handleExportarPDF}>
+              <FileDown className="h-3.5 w-3.5" />
+              Exportar PDF
+            </button>
+            <button type="button" className="pc-btn pc-btn-primary" onClick={handleGerarTexto}>
+              <FileText className="h-3.5 w-3.5" />
+              Gerar Texto
+            </button>
+            <button type="button" className="pc-btn pc-btn-recuperar" onClick={recuperarSelecionado}>
+              <RefreshCw className="h-3.5 w-3.5" />
+              Recuperar
+            </button>
           </div>
         </div>
 
         {historico.length === 0 ? (
           <div className="empty-state">
-            <span className="icon">📭</span>
+            <Inbox className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
             <h3>Nenhum orçamento salvo</h3>
             <p>Volte ao início e crie seu primeiro orçamento.</p>
             <div className="mt-5">
-              <button type="button" className="pc-btn pc-btn-primary" onClick={() => void navigate({ to: "/" })}>🏠 Ir para o Início</button>
+              <button type="button" className="pc-btn pc-btn-primary" onClick={() => void navigate({ to: "/" })}>
+                <ArrowLeft className="h-4 w-4" />
+                Ir para o Início
+              </button>
             </div>
           </div>
         ) : textoExportado ? (
@@ -249,11 +287,22 @@ function HistoricoPage() {
                       <td data-label="Total">R$ {fmt2(total)}</td>
                       <td data-label="Orçamento Máx">R$ {fmt2(orcamento)}</td>
                       <td data-label="Situação">{dentro ? "✅ Dentro" : "❌ Excedeu"}</td>
+                      <td data-label="Situação" className={dentro ? "font-semibold text-[var(--green)]" : "font-semibold text-[var(--danger)]"}>
+                        {dentro ? "Dentro do teto" : "Excedeu"}
+                      </td>
                       <td data-label="Ações" data-full="true">
                         <div className="row-actions">
-                          <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={() => setModalItem(item)}>👁️ Ver</button>
-                          <button type="button" className="pc-btn pc-btn-recuperar pc-btn-sm" onClick={() => recuperarOrcamento(item)}>🔄 Recuperar</button>
-                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirOrcamento(item.id)}>✕</button>
+                          <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={() => setModalItem(item)}>
+                            <Eye className="h-3.5 w-3.5" />
+                            Ver
+                          </button>
+                          <button type="button" className="pc-btn pc-btn-recuperar pc-btn-sm" onClick={() => recuperarOrcamento(item)}>
+                            <RefreshCw className="h-3.5 w-3.5" />
+                            Recuperar
+                          </button>
+                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirOrcamento(item.id)} aria-label="Excluir orçamento">
+                            <X className="h-3.5 w-3.5" />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -269,8 +318,10 @@ function HistoricoPage() {
         <div className="modal-overlay" onClick={(e) => { if (e.target === e.currentTarget) setModalItem(null); }}>
           <div className="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
             <div className="modal-header">
-              <h2 id="modal-titulo">📄 Orçamento - {new Date(modalItem.data || modalItem.timestamp || Date.now()).toLocaleString("pt-BR")}</h2>
-              <button type="button" className="modal-close" onClick={() => setModalItem(null)} aria-label="Fechar modal">✕</button>
+              <h2 id="modal-titulo">Orçamento — {new Date(modalItem.data || modalItem.timestamp || Date.now()).toLocaleString("pt-BR")}</h2>
+              <button type="button" className="modal-close" onClick={() => setModalItem(null)} aria-label="Fechar modal">
+                <X className="h-5 w-5" />
+              </button>
             </div>
             <div className="modal-body">
               {(() => {
@@ -283,11 +334,11 @@ function HistoricoPage() {
                       <p><strong>Orçamento Máximo:</strong> R$ {fmt2(orc)}</p>
                       <p><strong>Total:</strong> R$ {fmt2(total)}</p>
                       <p className={diff >= 0 ? "text-[var(--success)]" : "text-[var(--danger)]"}>
-                        <strong>{diff >= 0 ? "✅ Sobrou" : "❌ Passou"}:</strong> R$ {fmt2(Math.abs(diff))}
+                        <strong>{diff >= 0 ? "Saldo disponível" : "Excedente"}:</strong> R$ {fmt2(Math.abs(diff))}
                       </p>
                       <p><strong>Total de itens:</strong> {modalItem.linhas?.length || 0}</p>
                     </div>
-                    <h3 className="mb-3 font-bold">📦 Componentes</h3>
+                    <h3 className="mb-3 font-bold">Componentes</h3>
                     {(modalItem.linhas || []).map((l, i) => {
                       const valor = Number(l.valor) || 0;
                       const qtd = Number(l.quantidade) || 1;

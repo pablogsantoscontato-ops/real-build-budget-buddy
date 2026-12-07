@@ -1,6 +1,24 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BarChart3,
+  CheckCircle2,
+  CheckSquare,
+  FileDown,
+  FileText,
+  Inbox,
+  Layers,
+  RotateCcw,
+  ShieldCheck,
+  Square,
+  Target,
+  Trash2,
+  Wallet,
+  X,
+} from "lucide-react";
 import { useEffect, useState } from "react";
-import { AppShell, useApp } from "@/components/AppShell";
+import { AppShell, PageBanner, useApp } from "@/components/AppShell";
 import { ExportPreview } from "@/components/ExportPreview";
 import { exportarPDFOrcamento, gerarOrcamentoTexto } from "@/lib/export-utils";
 import {
@@ -135,19 +153,23 @@ function DetalhesPage() {
 
   return (
     <AppShell>
-      <section className="welcome-banner">
-        <h1>📄 Detalhes do Orçamento</h1>
-        <p>Visualize, gerencie e exporte todos os componentes da sua build com facilidade.</p>
-        <div className="badge-group">
-          <span className="badge">📊 Análise completa</span>
-          <span className="badge">📄 Exportação PDF/TXT</span>
-          <span className="badge">🔒 Dados locais</span>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Especificação Consolidada"
+        title="Detalhes do Orçamento"
+        description="Revise cada componente confirmado, valide valores e exporte relatórios profissionais em PDF ou TXT."
+        badges={[
+          { icon: <BarChart3 className="h-3.5 w-3.5" />, label: "Análise completa" },
+          { icon: <FileDown className="h-3.5 w-3.5" />, label: "Exportação PDF e TXT" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Dados locais" },
+        ]}
+      />
 
       <section className="pc-card">
         <div className="pc-card-header">
-          <h2>📋 Componentes do PC</h2>
+          <h2>
+            <FileText className="h-5 w-5 text-[var(--accent-brand)]" />
+            Componentes Confirmados
+          </h2>
           <div>
             <span className="pc-badge">{dataLabel}</span>
             <span className="badge-selecionados">{selecionadosCount} selecionados</span>
@@ -157,33 +179,51 @@ function DetalhesPage() {
         <div className="barra-acoes">
           <div className="btn-group">
             <button type="button" className={`btn-toggle ${allSelected ? "marcado" : ""}`} onClick={alternarTodos}>
-              <span>{allSelected ? "⬜" : "☑️"}</span>
+              {allSelected ? <Square className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
               <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
             </button>
-            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>🗑️ Excluir Selecionados</button>
-            <button type="button" className="pc-btn pc-btn-warning" onClick={limparTabela}>🗑️ Limpar Tudo</button>
+            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>
+              <Trash2 className="h-3.5 w-3.5" />
+              Excluir Selecionados
+            </button>
+            <button type="button" className="pc-btn pc-btn-warning" onClick={limparTabela}>
+              <RotateCcw className="h-3.5 w-3.5" />
+              Limpar Tudo
+            </button>
           </div>
           <div className="btn-group">
-            <button type="button" className="pc-btn pc-btn-success" onClick={handleExportarPDF}>📄 Exportar PDF</button>
-            <button type="button" className="pc-btn pc-btn-primary" onClick={handleGerarTexto}>📝 Gerar Orçamento</button>
-            <button type="button" className="pc-btn pc-btn-outline" onClick={() => void navigate({ to: "/" })}>⬅️ Voltar</button>
+            <button type="button" className="pc-btn pc-btn-success" onClick={handleExportarPDF}>
+              <FileDown className="h-3.5 w-3.5" />
+              Exportar PDF
+            </button>
+            <button type="button" className="pc-btn pc-btn-primary" onClick={handleGerarTexto}>
+              <FileText className="h-3.5 w-3.5" />
+              Gerar Orçamento
+            </button>
+            <button type="button" className="pc-btn pc-btn-outline" onClick={() => void navigate({ to: "/" })}>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Voltar
+            </button>
           </div>
         </div>
 
         {!dados || linhas.length === 0 ? (
           <div className="empty-state">
-            <span className="icon">📭</span>
+            <Inbox className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
             <h3>Nenhum orçamento encontrado</h3>
             <p>Volte ao início e crie um orçamento primeiro.</p>
             <div className="mt-5">
-              <button type="button" className="pc-btn pc-btn-primary" onClick={() => void navigate({ to: "/" })}>🏠 Ir para o Início</button>
+              <button type="button" className="pc-btn pc-btn-primary" onClick={() => void navigate({ to: "/" })}>
+                <ArrowLeft className="h-4 w-4" />
+                Ir para o Início
+              </button>
             </div>
           </div>
         ) : textoExportado ? (
           <ExportPreview
             texto={textoExportado}
             filename="orcamento_pc_itens_selecionados.txt"
-            copyLabel="📋 Copiar Orçamento"
+            copyLabel="Copiar Orçamento"
             onClose={() => setTextoExportado(null)}
           />
         ) : (
@@ -251,7 +291,9 @@ function DetalhesPage() {
                       <td data-label="Observações" data-full="true"><div className="campo-detalhe">{l.observacoes || "-"}</div></td>
                       <td data-label="Ações" data-full="true">
                         <div className="row-actions">
-                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirLinha(l.id)}>✕</button>
+                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirLinha(l.id)} aria-label="Excluir item">
+                            <X className="h-3.5 w-3.5" />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -260,27 +302,27 @@ function DetalhesPage() {
               </table>
             </div>
 
-            <div className="mt-5 border-t-2 border-border pt-5">
+            <div className="mt-5 border-t border-border pt-5">
               <div className="resumo-grid">
                 <div className="resumo-item">
-                  <div className="label">Total de Componentes</div>
+                  <div className="label"><Layers className="h-3.5 w-3.5" /> Componentes</div>
                   <div className="valor">{linhas.length}</div>
                 </div>
                 <div className="resumo-item">
-                  <div className="label">Orçamento Máximo</div>
+                  <div className="label"><Target className="h-3.5 w-3.5" /> Orçamento Máximo</div>
                   <div className="valor">R$ {fmt2(orcamento)}</div>
                 </div>
                 <div className="resumo-item">
-                  <div className="label">Total Atual</div>
+                  <div className="label"><Wallet className="h-3.5 w-3.5" /> Total Atual</div>
                   <div className={`valor ${total > orcamento ? "negativo" : total <= orcamento * 0.8 ? "positivo" : "neutro"}`}>R$ {fmt2(total)}</div>
                 </div>
                 <div className="resumo-item">
-                  <div className="label">Sobrou</div>
-                  <div className={`valor ${sobrou >= 0 ? "positivo" : "negativo"}`}>{sobrou >= 0 ? "✅" : "❌"} R$ {sobrou >= 0 ? fmt2(sobrou) : "0,00"}</div>
+                  <div className="label"><CheckCircle2 className="h-3.5 w-3.5" /> Saldo Disponível</div>
+                  <div className={`valor ${sobrou >= 0 ? "positivo" : "negativo"}`}>R$ {sobrou >= 0 ? fmt2(sobrou) : "0,00"}</div>
                 </div>
                 <div className="resumo-item">
-                  <div className="label">Passou</div>
-                  <div className={`valor ${passou > 0 ? "negativo" : "positivo"}`}>{passou > 0 ? "❌" : "✅"} R$ {passou > 0 ? fmt2(passou) : "0,00"}</div>
+                  <div className="label"><AlertTriangle className="h-3.5 w-3.5" /> Excedente</div>
+                  <div className={`valor ${passou > 0 ? "negativo" : "positivo"}`}>R$ {passou > 0 ? fmt2(passou) : "0,00"}</div>
                 </div>
               </div>
             </div>

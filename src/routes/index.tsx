@@ -1,6 +1,24 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  CheckSquare,
+  Copy,
+  Layers,
+  Plus,
+  RotateCcw,
+  ShieldCheck,
+  SlidersHorizontal,
+  Square,
+  Target,
+  Trash2,
+  TrendingUp,
+  Wallet,
+  X,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { AppShell, useApp } from "@/components/AppShell";
+import { AppShell, PageBanner, useApp } from "@/components/AppShell";
 import {
   CATEGORIAS,
   COMPATIBILIDADES,
@@ -263,6 +281,15 @@ function IndexPage() {
           ? "positivo"
           : "neutro";
 
+  const utilizacaoPct =
+    resumo.orcamento > 0 ? Math.min(100, Math.round((resumo.total / resumo.orcamento) * 100)) : 0;
+  const progressClass =
+    resumo.orcamento > 0 && resumo.total > resumo.orcamento
+      ? "over"
+      : resumo.orcamento > 0 && resumo.total > resumo.orcamento * 0.85
+        ? "warn"
+        : "";
+
   return (
     <AppShell>
       <datalist id="dl-categorias">{CATEGORIAS.map((o) => <option key={o} value={o} />)}</datalist>
@@ -274,19 +301,23 @@ function IndexPage() {
       <datalist id="dl-prioridades">{PRIORIDADES.map((o) => <option key={o} value={o} />)}</datalist>
       <datalist id="dl-status">{STATUS_OPCOES.map((o) => <option key={o} value={o} />)}</datalist>
 
-      <section className="welcome-banner">
-        <h1>💻 Monte seu PC dos Sonhos</h1>
-        <p>Adicione componentes, defina orçamento e organize sua build com facilidade.</p>
-        <div className="badge-group">
-          <span className="badge">🛠️ 20+ categorias</span>
-          <span className="badge">📊 Controle financeiro</span>
-          <span className="badge">🔒 Dados locais</span>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Hardware Specification Studio"
+        title="Planejamento técnico e financeiro de workstations"
+        description="Cadastre componentes, defina o teto de investimento e gere orçamentos corporativos prontos para exportação."
+        badges={[
+          { icon: <Layers className="h-3.5 w-3.5" />, label: "20+ categorias" },
+          { icon: <TrendingUp className="h-3.5 w-3.5" />, label: "Precisão em centavos" },
+          { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Armazenamento local" },
+        ]}
+      />
 
       <section className="pc-card">
         <div className="pc-card-header">
-          <h2>📋 Componentes do PC</h2>
+          <h2>
+            <SlidersHorizontal className="h-5 w-5 text-[var(--accent-brand)]" />
+            Componentes da Build
+          </h2>
           <div>
             <span className="pc-badge">{linhas.length} componentes</span>
             <span className="badge-selecionados">{resumo.selecionadasCount} selecionados</span>
@@ -296,17 +327,27 @@ function IndexPage() {
 
         <div className="barra-acoes">
           <div className="btn-group">
-            <button type="button" className="pc-btn pc-btn-success" onClick={adicionarLinha}>➕ Adicionar Linha</button>
+            <button type="button" className="pc-btn pc-btn-success" onClick={adicionarLinha}>
+              <Plus className="h-4 w-4" />
+              Adicionar Linha
+            </button>
             <button type="button" className={`btn-toggle ${allSelected ? "marcado" : ""}`} onClick={alternarTodos}>
-              <span>{allSelected ? "⬜" : "☑️"}</span>
+              {allSelected ? <Square className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
               <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
             </button>
-            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>🗑️ Excluir Selecionados</button>
-            <button type="button" className="pc-btn pc-btn-warning" onClick={limparTabela}>🗑️ Limpar Tudo</button>
+            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>
+              <Trash2 className="h-3.5 w-3.5" />
+              Excluir Selecionados
+            </button>
+            <button type="button" className="pc-btn pc-btn-warning" onClick={limparTabela}>
+              <RotateCcw className="h-3.5 w-3.5" />
+              Limpar Tudo
+            </button>
           </div>
           <div className="btn-group">
             <button type="button" className="pc-btn pc-btn-primary" onClick={confirmarEnviar}>
-              ✅ Confirmar e enviar para Detalhes
+              <span>Confirmar e enviar para Detalhes</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -342,7 +383,7 @@ function IndexPage() {
               {linhas.length === 0 ? (
                 <tr>
                   <td colSpan={19} data-full="true" className="py-10 text-center text-muted-foreground">
-                    🖥️ Nenhum componente adicionado. Clique em "Adicionar Linha" para começar.
+                    Nenhum componente adicionado. Clique em &ldquo;Adicionar Linha&rdquo; para começar.
                   </td>
                 </tr>
               ) : (
@@ -418,14 +459,18 @@ function IndexPage() {
                         <select value={l.compativel} onChange={(e) => atualizarCampo(l.id, "compativel", e.target.value)} className="pc-select">
                           <option value="">Selecione...</option>
                           {COMPATIVEL_OPCOES.map((op) => (
-                            <option key={op} value={op}>{op === "Analisar com IA" ? `🤖 ${op}` : op}</option>
+                            <option key={op} value={op}>{op}</option>
                           ))}
                         </select>
                       </td>
                       <td data-label="Ações" data-full="true">
                         <div className="row-actions">
-                          <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={() => duplicarLinha(l.id)} aria-label="Duplicar linha">📋</button>
-                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirLinha(l.id)} aria-label="Excluir linha">✕</button>
+                          <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={() => duplicarLinha(l.id)} aria-label="Duplicar linha">
+                            <Copy className="h-3.5 w-3.5" />
+                          </button>
+                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirLinha(l.id)} aria-label="Excluir linha">
+                            <X className="h-3.5 w-3.5" />
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -439,7 +484,8 @@ function IndexPage() {
         <div className="mt-5 border-t-2 border-border pt-5">
           <div className="orcamento-container">
             <label>
-              💰 Orçamento Máximo:
+              <Target className="h-4 w-4 text-[var(--accent-brand)]" />
+              Orçamento Máximo:
               <input
                 type="text"
                 inputMode="decimal"
@@ -452,44 +498,67 @@ function IndexPage() {
               />
             </label>
             <button type="button" className="pc-btn pc-btn-primary" onClick={confirmarEnviar}>
-              ✅ Confirmar e enviar para Detalhes
+              <span>Confirmar e enviar para Detalhes</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
 
           <div className="resumo-grid">
             <div className="resumo-item">
               <div className="label">
+                <Wallet className="h-3.5 w-3.5" />
                 {resumo.selecionadasCount > 0
-                  ? `💰 Total Atual · ${resumo.selecionadasCount} selecionado${resumo.selecionadasCount > 1 ? "s" : ""}`
-                  : "💰 Total Atual"}
+                  ? `Total Atual · ${resumo.selecionadasCount} selecionado${resumo.selecionadasCount > 1 ? "s" : ""}`
+                  : "Total Atual"}
               </div>
               <div className={`valor ${totalClasse}`}>{formatarMoedaBRL(resumo.total)}</div>
             </div>
             <div className="resumo-item">
-              <div className="label">📊 Orçamento Máximo</div>
+              <div className="label">
+                <Target className="h-3.5 w-3.5" />
+                Orçamento Máximo
+              </div>
               <div className="valor">{formatarMoedaBRL(resumo.orcamento)}</div>
             </div>
             <div className="resumo-item">
-              <div className="label">✅ Sobrou</div>
+              <div className="label">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Saldo Disponível
+              </div>
               <div className={`valor ${resumo.orcamento === 0 ? "neutro" : resumo.sobrou >= 0 ? (resumo.sobrou <= resumo.orcamento * 0.1 ? "neutro" : "positivo") : "negativo"}`}>
                 {resumo.orcamento === 0
-                  ? "⚠️ R$ 0,00"
+                  ? "R$ 0,00"
                   : resumo.sobrou >= 0
-                    ? `${resumo.sobrou <= resumo.orcamento * 0.1 ? "⚠️" : "✅"} ${formatarMoedaBRL(resumo.sobrou)}`
-                    : "❌ R$ 0,00"}
+                    ? formatarMoedaBRL(resumo.sobrou)
+                    : "R$ 0,00"}
               </div>
             </div>
             <div className="resumo-item">
-              <div className="label">⚠️ Passou</div>
+              <div className="label">
+                <AlertTriangle className="h-3.5 w-3.5" />
+                Excedente
+              </div>
               <div className={`valor ${resumo.orcamento === 0 ? "neutro" : resumo.passou > 0 ? "negativo" : "positivo"}`}>
                 {resumo.orcamento === 0
-                  ? "⚠️ R$ 0,00"
+                  ? "R$ 0,00"
                   : resumo.passou > 0
-                    ? `❌ ${formatarMoedaBRL(resumo.passou)}`
-                    : "✅ R$ 0,00"}
+                    ? formatarMoedaBRL(resumo.passou)
+                    : "R$ 0,00"}
               </div>
             </div>
           </div>
+
+          {resumo.orcamento > 0 && (
+            <div className="mt-4">
+              <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                <span>Utilização do orçamento</span>
+                <span className="font-mono">{Math.round((resumo.total / resumo.orcamento) * 100)}%</span>
+              </div>
+              <div className="budget-progress-track">
+                <div className={`budget-progress-fill ${progressClass}`} style={{ width: `${utilizacaoPct}%` }} />
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </AppShell>

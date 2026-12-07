@@ -1,5 +1,20 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import {
+  CheckCircle2,
+  ChevronDown,
+  Cpu,
+  FileText,
+  History,
+  Home,
+  Info,
+  Mail,
+  Menu,
+  Moon,
+  NotebookPen,
+  Sun,
+} from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import heroWorkstation from "@/assets/hero-workstation.jpg";
 import { STORAGE_KEYS } from "@/lib/orcamento";
 
 type Theme = "light" | "dark";
@@ -55,7 +70,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       {children}
       {toast && (
         <div className="pc-toast" role="status" aria-live="polite">
-          <span className="icon">{toast.icon}</span>
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--green)]" />
           <span className="msg">{toast.msg}</span>
         </div>
       )}
@@ -64,13 +79,49 @@ export function AppProviders({ children }: { children: ReactNode }) {
 }
 
 const NAV_ITEMS = [
-  { to: "/" as const, icon: "🏠", label: "Início" },
-  { to: "/detalhes" as const, icon: "📄", label: "Detalhes" },
-  { to: "/historico" as const, icon: "📜", label: "Histórico" },
-  { to: "/notas" as const, icon: "📝", label: "Notas", badge: "Novo" },
-  { to: "/sobre" as const, icon: "ℹ️", label: "Sobre" },
-  { to: "/contato" as const, icon: "📧", label: "Contato" },
+  { to: "/" as const, Icon: Home, label: "Início" },
+  { to: "/detalhes" as const, Icon: FileText, label: "Detalhes" },
+  { to: "/historico" as const, Icon: History, label: "Histórico" },
+  { to: "/notas" as const, Icon: NotebookPen, label: "Notas" },
+  { to: "/sobre" as const, Icon: Info, label: "Sobre" },
+  { to: "/contato" as const, Icon: Mail, label: "Contato" },
 ];
+
+interface PageBannerProps {
+  eyebrow?: string;
+  title: string;
+  description: string;
+  badges?: { icon: ReactNode; label: string }[];
+}
+
+export function PageBanner({ eyebrow, title, description, badges }: PageBannerProps) {
+  return (
+    <section className="welcome-banner">
+      <img
+        src={heroWorkstation}
+        alt=""
+        width={1600}
+        height={768}
+        className="welcome-banner-photo"
+        aria-hidden="true"
+      />
+      <div className="welcome-banner-scrim" aria-hidden="true" />
+      {eyebrow && <div className="welcome-banner-eyebrow">{eyebrow}</div>}
+      <h1>{title}</h1>
+      <p>{description}</p>
+      {badges && badges.length > 0 && (
+        <div className="badge-group">
+          {badges.map((b) => (
+            <span key={b.label} className="badge">
+              {b.icon}
+              <span>{b.label}</span>
+            </span>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 interface AppShellProps {
   children: ReactNode;
@@ -106,12 +157,27 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
     <div className={containerClasses}>
       <header className="topbar">
         <Link to="/" className="logo">
-          🖥️ PC<span>Orçamento</span>
+          <span className="logo-mark" aria-hidden="true">
+            <Cpu className="h-4 w-4" />
+          </span>
+          PC<span>Orçamento</span>
           <small>v1.0</small>
         </Link>
+
+        <nav className="desktop-nav" aria-label="Navegação principal">
+          {NAV_ITEMS.map(({ to, Icon, label }) => (
+            <Link key={to} to={to} className={pathname === to ? "active" : ""}>
+              <Icon className="h-3.5 w-3.5" />
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+
         <div className="topbar-actions">
           <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Alternar tema">
-            <span className="theme-icon">{theme === "dark" ? "☀️" : "🌙"}</span>
+            <span className="theme-icon">
+              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            </span>
             <span className="theme-label">{theme === "dark" ? "Claro" : "Escuro"}</span>
           </button>
           <div className="nav-dropdown" ref={dropdownRef}>
@@ -124,21 +190,22 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
               }}
               aria-expanded={menuOpen}
             >
-              📂 Navegar
-              <span className={`arrow ${menuOpen ? "open" : ""}`}>▾</span>
+              <Menu className="h-3.5 w-3.5" />
+              <span>Menu</span>
+              <ChevronDown className={`arrow h-3.5 w-3.5 ${menuOpen ? "open" : ""}`} />
             </button>
-            <nav className={`nav-menu ${menuOpen ? "open" : ""}`} aria-label="Navegação principal">
-              {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.to;
+            <nav className={`nav-menu ${menuOpen ? "open" : ""}`} aria-label="Navegação mobile">
+              {NAV_ITEMS.map(({ to, Icon, label }) => {
+                const isActive = pathname === to;
                 return (
                   <Link
-                    key={item.to}
-                    to={item.to}
+                    key={to}
+                    to={to}
                     className={isActive ? "active" : ""}
                     onClick={() => setMenuOpen(false)}
                   >
-                    <span>{item.icon}</span> {item.label}
-                    {item.badge && <span className="badge primary">{item.badge}</span>}
+                    <Icon className="h-4 w-4" />
+                    <span>{label}</span>
                   </Link>
                 );
               })}
