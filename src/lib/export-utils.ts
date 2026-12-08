@@ -1,10 +1,27 @@
 import { calcularTotalLinhas, fmt2, type ComponenteLinha, type OrcamentoSalvo } from "./orcamento";
+import { EXTERNAL_AI_GUIDANCE, EXTERNAL_AI_PROMPT } from "./support-content";
 
-export function gerarOrcamentoTexto(selecionados: ComponenteLinha[], orcamentoMaximo: number, data?: string): string {
+export function needsExternalReview(linhas: Pick<ComponenteLinha, "compativel">[]): boolean {
+  return linhas.some((linha) => linha.compativel === "Analisar com IA");
+}
+
+function externalReviewText(linhas: Pick<ComponenteLinha, "compativel">[]): string {
+  return needsExternalReview(linhas)
+    ? `REVISAO EM IA EXTERNA\n${EXTERNAL_AI_GUIDANCE}\n\nPedido para enviar com este PDF:\n${EXTERNAL_AI_PROMPT}\n\n`
+    : "";
+}
+
+export function gerarOrcamentoTexto(
+  selecionados: ComponenteLinha[],
+  orcamentoMaximo: number,
+  data?: string,
+): string {
   const totalSelecionado = calcularTotalLinhas(selecionados);
   const sobrou = orcamentoMaximo - totalSelecionado;
   const passou = totalSelecionado - orcamentoMaximo;
-  const dataStr = data ? new Date(data).toLocaleString("pt-BR") : new Date().toLocaleString("pt-BR");
+  const dataStr = data
+    ? new Date(data).toLocaleString("pt-BR")
+    : new Date().toLocaleString("pt-BR");
 
   let texto = "ORCAMENTO PARA PC - ITENS SELECIONADOS\n";
   texto += `${"=".repeat(50)}\n\n`;
@@ -39,6 +56,7 @@ export function gerarOrcamentoTexto(selecionados: ComponenteLinha[], orcamentoMa
     });
   }
 
+  texto += externalReviewText(selecionados);
   texto += `${"-".repeat(50)}\n`;
   texto += "Orcamento PC v1.0 - Todos os dados sao locais\n";
   return texto;
@@ -49,7 +67,9 @@ export function gerarHistoricoTexto(selecionados: OrcamentoSalvo[]): string {
   texto += `${"=".repeat(60)}\n\n`;
 
   selecionados.forEach((item, index) => {
-    const dataStr = item.data ? new Date(item.data).toLocaleString("pt-BR") : new Date(item.timestamp || Date.now()).toLocaleString("pt-BR");
+    const dataStr = item.data
+      ? new Date(item.data).toLocaleString("pt-BR")
+      : new Date(item.timestamp || Date.now()).toLocaleString("pt-BR");
     const total = item.total || calcularTotalLinhas(item.linhas || []);
     const orcamento = item.orcamentoMaximo || 0;
     const sobrou = orcamento - total;
@@ -84,6 +104,7 @@ export function gerarHistoricoTexto(selecionados: OrcamentoSalvo[]): string {
         texto += `         Observacoes: ${l.observacoes || "—"}\n\n\n`;
       });
     }
+    texto += externalReviewText(item.linhas || []);
     texto += `${"-".repeat(60)}\n\n`;
   });
 
@@ -137,7 +158,11 @@ export function baixarArquivoTxt(texto: string, filename: string): void {
   URL.revokeObjectURL(url);
 }
 
-export async function exportarPDFOrcamento(selecionados: ComponenteLinha[], orcamentoMaximo: number, data?: string): Promise<void> {
+export async function exportarPDFOrcamento(
+  selecionados: ComponenteLinha[],
+  orcamentoMaximo: number,
+  data?: string,
+): Promise<void> {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF("p", "pt", "a4");
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -164,7 +189,9 @@ export async function exportarPDFOrcamento(selecionados: ComponenteLinha[], orca
   const totalSelecionado = calcularTotalLinhas(selecionados);
   const sobrou = orcamentoMaximo - totalSelecionado;
   const passou = totalSelecionado - orcamentoMaximo;
-  const dataStr = data ? new Date(data).toLocaleString("pt-BR") : new Date().toLocaleString("pt-BR");
+  const dataStr = data
+    ? new Date(data).toLocaleString("pt-BR")
+    : new Date().toLocaleString("pt-BR");
 
   doc.setFontSize(16);
   doc.setFont("helvetica", "bold");
@@ -195,7 +222,9 @@ export async function exportarPDFOrcamento(selecionados: ComponenteLinha[], orca
     const qtd = Number(l.quantidade) || 1;
     verificarPagina(60);
     doc.setFont("helvetica", "bold");
-    escreverLinha(`   [${idx + 1}] ${l.categoria || "Sem categoria"} - ${l.modelo || "Sem modelo"}`);
+    escreverLinha(
+      `   [${idx + 1}] ${l.categoria || "Sem categoria"} - ${l.modelo || "Sem modelo"}`,
+    );
     doc.setFont("helvetica", "normal");
     [
       `      Marca: ${l.marca || "—"}`,
@@ -217,6 +246,12 @@ export async function exportarPDFOrcamento(selecionados: ComponenteLinha[], orca
     y += 12;
   });
 
+  const review = externalReviewText(selecionados);
+  if (review) {
+    y += 8;
+    escreverLinha(review);
+    y += 12;
+  }
   verificarPagina(24);
   doc.line(margin, y, pageWidth - margin, y);
   y += 14;
@@ -260,7 +295,9 @@ export async function exportarPDFHistorico(selecionados: OrcamentoSalvo[]): Prom
   y += 16;
 
   selecionados.forEach((item, idx) => {
-    const dataStr = item.data ? new Date(item.data).toLocaleString("pt-BR") : new Date(item.timestamp || Date.now()).toLocaleString("pt-BR");
+    const dataStr = item.data
+      ? new Date(item.data).toLocaleString("pt-BR")
+      : new Date(item.timestamp || Date.now()).toLocaleString("pt-BR");
     const total = item.total || calcularTotalLinhas(item.linhas || []);
     const orcamento = item.orcamentoMaximo || 0;
     const sobrou = orcamento - total;
@@ -273,7 +310,9 @@ export async function exportarPDFHistorico(selecionados: OrcamentoSalvo[]): Prom
     escreverLinha(`   Total: R$ ${fmt2(total)}`);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(sobrou >= 0 ? 0 : 220, sobrou >= 0 ? 128 : 38, sobrou >= 0 ? 0 : 38);
-    escreverLinha(`   ${sobrou >= 0 ? "Sobrou" : "Passou"}: R$ ${fmt2(sobrou >= 0 ? sobrou : passou)}`);
+    escreverLinha(
+      `   ${sobrou >= 0 ? "Sobrou" : "Passou"}: R$ ${fmt2(sobrou >= 0 ? sobrou : passou)}`,
+    );
     doc.setTextColor(0, 0, 0);
     escreverLinha(`   Total de itens: ${item.linhas?.length || 0}`);
     y += 10;
@@ -282,10 +321,21 @@ export async function exportarPDFHistorico(selecionados: OrcamentoSalvo[]): Prom
       const valor = Number(l.valor) || 0;
       const qtd = Number(l.quantidade) || 1;
       doc.setFont("helvetica", "bold");
-      escreverLinha(`      [${i + 1}] ${l.categoria || "Sem categoria"} - ${l.modelo || "Sem modelo"}`);
+      escreverLinha(
+        `      [${i + 1}] ${l.categoria || "Sem categoria"} - ${l.modelo || "Sem modelo"}`,
+      );
       doc.setFont("helvetica", "normal");
-      escreverLinha(`         Marca: ${l.marca || "—"} | Loja: ${l.loja || "—"} | Qtd: ${qtd} | Subtotal: R$ ${fmt2(valor * qtd)}`);
+      escreverLinha(
+        `         Marca: ${l.marca || "—"} | Loja: ${l.loja || "—"} | Qtd: ${qtd} | Subtotal: R$ ${fmt2(valor * qtd)}`,
+      );
+      escreverLinha(
+        `         Compatibilidade: ${l.compatibilidade || "—"} | Compativel: ${l.compativel || "—"}`,
+      );
+      escreverLinha(`         Observacoes: ${l.observacoes || "—"}`);
     });
+
+    const review = externalReviewText(item.linhas || []);
+    if (review) escreverLinha(review);
 
     y += 8;
     verificarPagina(20);
@@ -295,7 +345,12 @@ export async function exportarPDFHistorico(selecionados: OrcamentoSalvo[]): Prom
 
   doc.setFontSize(9);
   doc.setFont("helvetica", "italic");
-  doc.text("Orcamento PC v1.0 - Todos os dados sao locais", pageWidth / 2, doc.internal.pageSize.getHeight() - 20, { align: "center" });
+  doc.text(
+    "Orcamento PC v1.0 - Todos os dados sao locais",
+    pageWidth / 2,
+    doc.internal.pageSize.getHeight() - 20,
+    { align: "center" },
+  );
   doc.save("historico_orcamentos.pdf");
 }
 

@@ -1227,7 +1227,7 @@
 .support-composer [data-slot="input-group"] { background: var(--bg-input); }
 .support-composer textarea { min-height: 66px; max-height: 130px; font-family: var(--font); font-size: 13px; color: var(--text-primary); }
 .support-composer > p { font-size: 9px; color: var(--text-muted); text-align: center; margin-top: 8px; }
-.pc-toast { bottom: 80px; }
+.pc-toast { bottom: 80px; z-index: 8000; }
 @media (max-width: 820px) { .support-widget { right: 14px; bottom: 14px; } .support-launcher { padding: 12px; } .support-launcher span { display: none; } .support-panel { height: min(620px, calc(100dvh - 90px)); } .pc-toast { bottom: 75px; } }
 /* Keep the photograph full-bleed behind the banner content. */
 .welcome-banner > .welcome-banner-photo, .welcome-banner > .welcome-banner-scrim { position: absolute; }
@@ -1235,3 +1235,39 @@
 .welcome-banner > .welcome-banner-scrim { z-index: -1; }
 .support-panel { animation: none; opacity: 1; }
 .support-panel > [role="log"] { background: var(--bg-card); }
+
+.help-external-review { border-block: 1px solid var(--border-color); padding-block: 24px; margin-bottom: 28px; }
+.help-external-review h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.help-external-review p, .help-external-review ol { max-width: 760px; color: var(--text-secondary); margin-block: 14px; line-height: 1.7; }
+.help-external-review ol { list-style: decimal; padding-left: 24px; }
+.help-external-review li { margin-block: 8px; }
+.help-external-review blockquote { border-left: 2px solid var(--accent-brand); padding: 16px 20px; margin-block: 20px; background: var(--bg-input); color: var(--text-secondary); line-height: 1.7; overflow-wrap: anywhere; }
+.support-explore { border-top: 1px solid var(--border-color); padding: 10px 18px; max-height: 160px; overflow-y: auto; flex-shrink: 0; }
+.support-explore summary { font-size: 12px; color: var(--text-secondary); cursor: pointer; padding-block: 4px; }
+.support-explore .support-suggestions { margin-top: 10px; }
+.support-panel > [role="log"] { flex: 1; min-height: 0; }
+.support-header, .support-toolbar, .support-composer { flex-shrink: 0; }
+.help-search:focus-within, .support-toolbar:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
+.help-question summary:focus-visible, .support-explore summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+@media (max-width: 820px) {
+  .support-widget { bottom: max(14px, env(safe-area-inset-bottom)); }
+  .support-header button { width: 44px; height: 44px; }
+  .support-toolbar { flex-wrap: wrap; padding: 8px 12px; }
+  .support-toolbar input, .support-toolbar select, .support-composer textarea { font-size: 16px; }
+  .support-toolbar input, .support-toolbar select { min-height: 44px; }
+  .support-toolbar label { flex-basis: 140px; }
+  .support-toolbar select { max-width: 150px; }
+  .support-explore { max-height: 120px; }
+  .support-suggestions button { min-height: 44px; }
+  .table-wrapper--cards tbody td .pc-input, .table-wrapper--cards tbody td .pc-select { min-height: 44px; font-size: 16px; }
+  .barra-acoes button { min-width: 0; height: auto; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+  .help-search input, .pc-textarea { font-size: 16px; }
+  .help-external-review h2 { font-size: 20px; }
+}
+@media (max-width: 380px) {
+  .topbar-actions { gap: 6px; }
+  .theme-toggle, .nav-dropdown-btn { width: 44px; min-height: 44px; padding: 10px; }
+  .nav-dropdown-btn > span, .nav-dropdown-btn .arrow { display: none; }
+  .logo { gap: 6px; }
+  .logo-mark { flex-shrink: 0; }
+}

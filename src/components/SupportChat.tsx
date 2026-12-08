@@ -18,7 +18,7 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { localSupportReply } from "@/lib/local-support";
-import { HELP_TOPICS } from "@/lib/support-content";
+import { HELP_TOPICS, supportSuggestions } from "@/lib/support-content";
 import { readChat, saveChat, clearChat, messageText } from "@/lib/chat-storage";
 
 export default function SupportChat() {
@@ -30,6 +30,7 @@ export default function SupportChat() {
   const [status, setStatus] = useState<"ready" | "submitted" | "streaming" | "error">("ready");
   const [error, setError] = useState("");
   const textarea = useRef<HTMLTextAreaElement>(null);
+  const explore = useRef<HTMLDetailsElement>(null);
 
   const busy = status === "submitted" || status === "streaming";
   useEffect(() => {
@@ -47,6 +48,7 @@ export default function SupportChat() {
   };
   const send = async (text: string) => {
     if (!text.trim() || busy) return;
+    if (explore.current) explore.current.open = false;
     const user: UIMessage = {
       id: crypto.randomUUID(),
       role: "user",
@@ -161,12 +163,13 @@ export default function SupportChat() {
                   <h3>Vamos montar suas ideias?</h3>
                   <p>Olá, sou Atlas. Em que posso ajudar com seu orçamento ou computador?</p>
                   <div className="support-suggestions">
-                    {[
-                      "Como exportar meu PDF?",
-                      "Como escolher peças compatíveis?",
-                      "Onde ficam meus dados?",
-                    ].map((q) => (
-                      <Button variant="outline" key={q} onClick={() => void send(q)}>
+                    {supportSuggestions(topic).map((q) => (
+                      <Button
+                        variant="outline"
+                        key={q}
+                        disabled={busy}
+                        onClick={() => void send(q)}
+                      >
                         {q}
                         <ArrowUp className="h-3 w-3 rotate-45" />
                       </Button>
@@ -201,6 +204,19 @@ export default function SupportChat() {
             </ConversationContent>
             <ConversationScrollButton aria-label="Ir à última mensagem" />
           </Conversation>
+          {messages.length > 0 && (
+            <details className="support-explore" ref={explore}>
+              <summary>Mais perguntas · {topic}</summary>
+              <div className="support-suggestions">
+                {supportSuggestions(topic).map((q) => (
+                  <Button variant="outline" key={q} disabled={busy} onClick={() => void send(q)}>
+                    {q}
+                    <ArrowUp className="h-3 w-3 rotate-45" />
+                  </Button>
+                ))}
+              </div>
+            </details>
+          )}
           <div className="support-composer">
             <PromptInput
               onSubmit={({ text }) => {

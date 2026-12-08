@@ -243,8 +243,9 @@ function SobrePage() {
                   Opção “Analisar com IA” <span className="novidade-tag">Novo</span>
                 </h4>
                 <p className="text-sm text-muted-foreground">
-                  Sinalize peças para análise de compatibilidade por IA; a marcação aparece nos
-                  detalhes, histórico e exportações.
+                  Marque peças no PDF e anexe o arquivo a uma IA fora deste site para revisar a
+                  configuração. Confira incompatibilidades e especificações oficiais antes de
+                  comprar; o site não realiza a análise.
                 </p>
               </div>
             </div>

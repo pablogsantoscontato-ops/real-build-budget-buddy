@@ -204,6 +204,8 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
               variant="ghost"
               type="button"
               className="nav-dropdown-btn"
+              aria-label="Menu"
+              title="Menu"
               onClick={(e) => {
                 e.stopPropagation();
                 setMenuOpen((o) => !o);

@@ -9,3 +9,7 @@
 - [x] Configurar pré-renderização das seis páginas públicas
 - [ ] Publicar e verificar no GitHub Pages (depende do repositório e endereço de hospedagem)
 - [ ] Remover Cloud já criado (usuário: Mais → Banco de dados → Gerenciar → Configurações → Remover; exclusão permanente)
+- [x] Esclarecer análise externa do PDF e oferecer pedido de revisão pronto
+- [x] Ampliar biblioteca e sugestões do Atlas sem serviços externos
+- [x] Revisar navegação, edição e conversa no computador e celular
+- [x] Renomear chamada para Hardware Specifications Environment

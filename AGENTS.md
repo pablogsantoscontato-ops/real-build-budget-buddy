@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Keep the support knowledge shared between the help page and the local reply engine so advice matches the app.
+- Keep support articles, intent keywords, suggestions and external PDF review guidance in the shared browser-safe knowledge module so help, Atlas and exports agree.
 - Keep one browser-persisted UIMessage conversation in the root support widget so route changes do not reset it.
 - Generate support replies only from the browser-safe local intent engine; no inference endpoint or Cloud auth middleware is used.
 - Load the support UI lazily so its markdown dependencies do not block the budget editor.

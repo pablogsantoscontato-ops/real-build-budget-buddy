@@ -1,9 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BookOpen, CheckCheck, HardDrive, Search, Wallet } from "lucide-react";
+import { BookOpen, CheckCheck, Copy, Check, HardDrive, Search, Wallet } from "lucide-react";
 import { useState } from "react";
 import { AppShell, PageBanner } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
-import { HELP_TOPICS, filterHelp } from "@/lib/support-content";
+import {
+  EXTERNAL_AI_GUIDANCE,
+  EXTERNAL_AI_PROMPT,
+  HELP_TOPICS,
+  filterHelp,
+} from "@/lib/support-content";
+import { copiarTextoClipboard } from "@/lib/export-utils";
 
 export const Route = createFileRoute("/perguntas")({
   head: () => ({
@@ -28,6 +34,8 @@ export const Route = createFileRoute("/perguntas")({
 function QuestionsPage() {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("Tudo");
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const questions = filterHelp(query, topic);
   return (
     <AppShell narrow withFooter>
@@ -62,6 +70,37 @@ function QuestionsPage() {
             </Button>
           ))}
         </div>
+        <section className="help-external-review" aria-labelledby="external-review-title">
+          <h2 id="external-review-title">Analisar com IA: revisão fora do site</h2>
+          <p>{EXTERNAL_AI_GUIDANCE}</p>
+          <ol>
+            <li>Escolha “Analisar com IA” no campo Compatível? das peças que deseja revisar.</li>
+            <li>Confirme os itens, abra Detalhes, selecione-os e exporte o PDF.</li>
+            <li>Anexe o PDF à IA de sua escolha e envie o pedido abaixo.</li>
+            <li>Resolva as pendências e confira os dados oficiais antes de comprar.</li>
+          </ol>
+          <blockquote>{EXTERNAL_AI_PROMPT}</blockquote>
+          <Button
+            variant="outline"
+            onClick={async () => {
+              try {
+                await copiarTextoClipboard(EXTERNAL_AI_PROMPT);
+                setCopied(true);
+                setCopyError(false);
+              } catch {
+                setCopyError(true);
+              }
+            }}
+          >
+            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            {copied ? "Pedido copiado" : "Copiar pedido de revisão"}
+          </Button>
+          {copyError && (
+            <p role="alert">
+              Não foi possível copiar. Selecione o pedido acima e copie manualmente.
+            </p>
+          )}
+        </section>
         <div>
           {questions.map((item, i) => (
             <details key={item.q} className="help-question">

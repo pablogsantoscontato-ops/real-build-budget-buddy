@@ -352,7 +352,7 @@ function IndexPage() {
       </datalist>
 
       <PageBanner
-        eyebrow="Hardware Specification Studio"
+        eyebrow="Hardware Specifications Environment"
         title="Planejamento técnico e financeiro de workstations"
         description="Cadastre componentes, defina o teto de investimento e gere orçamentos corporativos prontos para exportação."
         badges={[
@@ -667,6 +667,8 @@ function IndexPage() {
                       </td>
                       <td data-label="Compatível?">
                         <select
+                          aria-label={`Compatível? Item ${idx + 1}`}
+                          title="Analisar com IA marca o PDF para revisão em uma IA fora deste site; não verifica compatibilidade automaticamente."
                           value={l.compativel}
                           onChange={(e) => atualizarCampo(l.id, "compativel", e.target.value)}
                           className="pc-select"
