@@ -9,5 +9,3 @@
 - [x] Configurar pré-renderização das seis páginas públicas
 - [ ] Publicar e verificar no GitHub Pages (depende do repositório e endereço de hospedagem)
 - [ ] Remover Cloud já criado (usuário: Mais → Banco de dados → Gerenciar → Configurações → Remover; exclusão permanente)
-- [ ] Corrigir orientação da análise externa do PDF e ampliar respostas locais do Atlas
-- [ ] Conferir computador/celular, persistência local e título em inglês
