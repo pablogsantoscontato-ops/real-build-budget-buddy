@@ -8,7 +8,26 @@ Atlas consulta uma biblioteca de respostas dentro do próprio código. Não usa 
 
 ## Hospedagem estática
 
-As seis páginas estão configuradas para pré-renderização em HTML. GitHub Pages não executa o servidor: publique apenas os arquivos estáticos gerados, nunca o código-fonte ou a pasta de servidor. A publicação no GitHub Pages ainda não está configurada; o caminho-base precisa corresponder ao domínio ou à pasta do repositório escolhidos. A imagem da logo e a fotografia são arquivos locais empacotados no site.
+As seis páginas são pré-renderizadas em HTML. O workflow `.github/workflows/deploy.yml` instala as dependências com `npm ci`, executa `npm run build` e publica **somente a pasta `dist`** com as actions oficiais `actions/upload-pages-artifact` e `actions/deploy-pages`. O arquivo `package-lock.json` versionado permite a instalação reproduzível.
+
+### Ativar a publicação
+
+1. Use o repositório **real-build-budget-buddy**, com o código na branch `main`.
+2. No GitHub, abra **Settings → Pages → Build and deployment → Source** e selecione **GitHub Actions**.
+3. Envie uma alteração à branch `main` ou execute **Actions → Publicar no GitHub Pages → Run workflow**.
+4. Após o workflow terminar, o endereço será `https://<seu-usuario>.github.io/real-build-budget-buddy/`; a execução também mostra o link publicado.
+
+O workflow define `GITHUB_PAGES=true`: Vite e as rotas usam o caminho-base `/real-build-budget-buddy/`. A pré-visualização do Lovable e o desenvolvimento continuam em `/`. Para gerar o mesmo pacote localmente, use Node.js 24:
+
+```sh
+npm ci
+GITHUB_PAGES=true npm run build
+node scripts/prepare-pages.mjs
+```
+
+O preparo valida os seis HTMLs e seus caminhos de assets, transforma `dist/client` em `dist` e exclui os arquivos de servidor. Inclui `.nojekyll` e um `404.html` que encaminha os endereços conhecidos sem barra final para suas páginas estáticas, preservando parâmetros e fragmentos; endereços e assets desconhecidos continuam como não encontrados. Cada rota tem seu próprio `index.html`, portanto abrir links diretamente e atualizar a página não depende de servidor nem de HashRouter.
+
+Orçamentos, notas e conversa permanecem apenas no navegador. Os dados já salvos na pré-visualização não são transferidos automaticamente para o domínio do GitHub Pages. A logo e a fotografia são arquivos locais empacotados; fontes Google ainda requerem conexão para serem carregadas, com fontes alternativas quando indisponíveis. Esta configuração não publica por si só: é necessário ativar Pages e executar o workflow no GitHub.
 
 ## Build with Lovable
 

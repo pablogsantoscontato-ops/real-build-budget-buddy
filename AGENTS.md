@@ -34,3 +34,5 @@ use the editor.
 - Generate support replies only from the browser-safe local intent engine; no inference endpoint or Cloud auth middleware is used.
 - Load the support UI lazily so its markdown dependencies do not block the budget editor.
 - Prerender every public content route because all personalized state is restored in the browser, allowing static hosting without a server.
+- Gate the repository basepath with GITHUB_PAGES and prepare only dist/client for Pages; this preserves root-based Lovable hosting and excludes server bundles from static deployment.
+- Keep the public static route list shared by prerendering, packaging and the 404 redirect; redirect only known pages to their directory indexes so missing assets never become HTML.

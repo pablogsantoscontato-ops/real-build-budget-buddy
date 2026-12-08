@@ -7,7 +7,8 @@
 - [x] Verificação desktop/celular, modo offline, PDF/TXT e 10 testes
 - [x] Retirar chamadas de IA externa e middleware Cloud
 - [x] Configurar pré-renderização das seis páginas públicas
-- [ ] Publicar e verificar no GitHub Pages (depende do repositório e endereço de hospedagem)
+- [ ] Configurar workflow oficial do GitHub Pages, base /real-build-budget-buddy/ e fallback 404.html
+- [ ] Publicar e verificar no GitHub Pages (depende da execução do workflow e ativação de Pages no repositório)
 - [ ] Remover Cloud já criado (usuário: Mais → Banco de dados → Gerenciar → Configurações → Remover; exclusão permanente)
 - [x] Esclarecer análise externa do PDF e oferecer pedido de revisão pronto
 - [x] Ampliar biblioteca e sugestões do Atlas sem serviços externos
