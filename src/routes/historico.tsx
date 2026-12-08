@@ -286,7 +286,6 @@ function HistoricoPage() {
                       <td data-label="Componentes">{item.linhas?.length || 0} itens</td>
                       <td data-label="Total">R$ {fmt2(total)}</td>
                       <td data-label="Orçamento Máx">R$ {fmt2(orcamento)}</td>
-                      <td data-label="Situação">{dentro ? "✅ Dentro" : "❌ Excedeu"}</td>
                       <td data-label="Situação" className={dentro ? "font-semibold text-[var(--green)]" : "font-semibold text-[var(--danger)]"}>
                         {dentro ? "Dentro do teto" : "Excedeu"}
                       </td>

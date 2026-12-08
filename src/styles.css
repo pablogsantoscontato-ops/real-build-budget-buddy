@@ -1079,3 +1079,85 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
+
+/* ===================== Paleta verde sálvia ===================== */
+:root {
+  --primary: oklch(0.56 0.07 165); --accent: oklch(0.56 0.07 165); --ring: oklch(0.56 0.07 165);
+  --chart-1: oklch(0.56 0.07 165); --sidebar-primary: oklch(0.56 0.07 165); --sidebar-ring: oklch(0.56 0.07 165);
+  --accent-brand: oklch(0.56 0.07 165); --accent-hover: oklch(0.5 0.07 165); --accent-light: oklch(0.962 0.016 165);
+  --accent-gradient: linear-gradient(135deg, oklch(0.6 0.07 160) 0%, oklch(0.52 0.072 172) 100%);
+  --bg-hover: oklch(0.972 0.01 165); --accent-glow: oklch(0.56 0.07 165 / 35%);
+}
+.dark, [data-theme="dark"] {
+  --primary: oklch(0.7 0.07 165); --accent: oklch(0.7 0.07 165); --ring: oklch(0.7 0.07 165);
+  --accent-brand: oklch(0.7 0.07 165); --accent-hover: oklch(0.76 0.065 165); --accent-light: oklch(0.23 0.025 165);
+  --accent-gradient: linear-gradient(135deg, oklch(0.66 0.07 160) 0%, oklch(0.58 0.072 172) 100%);
+  --bg-hover: oklch(0.21 0.015 165); --accent-glow: oklch(0.7 0.07 165 / 30%);
+}
+.logo-mark { box-shadow: 0 4px 12px -4px var(--accent-glow); }
+.welcome-banner-eyebrow { color: oklch(0.82 0.06 165); }
+.nav-menu a.active { background: color-mix(in oklch, var(--accent-brand) 16%, transparent); color: oklch(0.84 0.06 165); }
+.nav-dropdown-btn:hover { box-shadow: 0 8px 20px -8px var(--accent-glow); }
+.theme-toggle:hover { background: oklch(0.24 0.02 165); }
+.pc-table thead th .obrigatorio { color: oklch(0.8 0.07 165); }
+.pc-footer strong { color: oklch(0.82 0.06 165); }
+
+/* ===================== Animações interativas ===================== */
+@keyframes riseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes softPop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes breathe { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 100% { box-shadow: 0 0 0 7px transparent; } }
+@keyframes photoDrift { from { transform: scale(1.06); } to { transform: scale(1); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.welcome-banner { animation: softPop 0.6s cubic-bezier(0.2,0.8,0.2,1) both; }
+.welcome-banner-photo { animation: photoDrift 1.6s cubic-bezier(0.2,0.8,0.2,1) both; }
+.welcome-banner-eyebrow { animation: slideRight 0.5s ease 0.15s both; }
+.welcome-banner h1 { animation: riseIn 0.6s cubic-bezier(0.2,0.8,0.2,1) 0.22s both; }
+.welcome-banner p { animation: riseIn 0.6s cubic-bezier(0.2,0.8,0.2,1) 0.32s both; }
+.welcome-banner .badge-group .badge { animation: riseIn 0.5s ease both; transition: transform var(--transition), background var(--transition); }
+.welcome-banner .badge-group .badge:nth-child(1) { animation-delay: 0.42s; }
+.welcome-banner .badge-group .badge:nth-child(2) { animation-delay: 0.5s; }
+.welcome-banner .badge-group .badge:nth-child(3) { animation-delay: 0.58s; }
+.welcome-banner .badge-group .badge:hover { transform: translateY(-2px); background: oklch(1 0 0 / 14%); }
+
+.pc-card { animation: riseIn 0.6s cubic-bezier(0.2,0.8,0.2,1) 0.35s both; transition: box-shadow 0.25s ease; }
+.pc-card ~ .pc-card { animation-delay: 0.45s; }
+.pc-card:hover { box-shadow: var(--shadow-hover); }
+
+.pc-table tbody tr { animation: slideRight 0.4s ease both; }
+.pc-table tbody tr:nth-child(1) { animation-delay: 0.45s; }
+.pc-table tbody tr:nth-child(2) { animation-delay: 0.5s; }
+.pc-table tbody tr:nth-child(3) { animation-delay: 0.55s; }
+.pc-table tbody tr:nth-child(4) { animation-delay: 0.6s; }
+.pc-table tbody tr:nth-child(n+5) { animation-delay: 0.65s; }
+
+.resumo-item { animation: softPop 0.5s ease both; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.resumo-item:nth-child(1) { animation-delay: 0.55s; }
+.resumo-item:nth-child(2) { animation-delay: 0.62s; }
+.resumo-item:nth-child(3) { animation-delay: 0.69s; }
+.resumo-item:nth-child(n+4) { animation-delay: 0.76s; }
+.resumo-item:hover { transform: translateY(-3px); }
+
+.pc-btn, .btn-toggle, .btn-submit { transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.pc-btn:hover, .btn-toggle:hover, .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -8px var(--accent-glow); }
+.pc-btn svg, .btn-toggle svg, .btn-submit svg { transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+.pc-btn:hover svg, .btn-toggle:hover svg, .btn-submit:hover svg { transform: scale(1.15); }
+.pc-input:focus, .pc-select:focus, .pc-textarea:focus { animation: breathe 0.9s ease 1; }
+
+.desktop-nav a { position: relative; }
+.desktop-nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent-brand); transform: scaleX(0); transition: transform 0.25s ease; }
+.desktop-nav a:hover::after, .desktop-nav a.active::after { transform: scaleX(1); }
+
+.feature:hover .icon, .pagina-item:hover .icon, .contact-item:hover .icon { transform: scale(1.08) rotate(-4deg); }
+@supports (animation-timeline: view()) {
+  .feature, .pagina-item, .novidade, .contact-item { animation: riseIn linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+.budget-progress-fill { transition: width 0.6s cubic-bezier(0.2,0.8,0.2,1), background 0.3s ease; }
+.pc-toast { animation: toastIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+.modal-content { animation: riseIn 0.35s cubic-bezier(0.2,0.8,0.2,1) both; }
+.nav-menu.open a { animation: slideRight 0.3s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
