@@ -2,20 +2,29 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   CheckCircle2,
   ChevronDown,
-  Cpu,
+  BookOpen,
   FileText,
   History,
   Home,
   Info,
-  Mail,
   Menu,
   Moon,
   NotebookPen,
   Sun,
 } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import heroWorkstation from "@/assets/hero-workstation.jpg";
 import { STORAGE_KEYS } from "@/lib/orcamento";
+import logoAsset from "@/assets/pc-logo.png";
+import { Button } from "@/components/ui/button";
 
 type Theme = "light" | "dark";
 
@@ -84,7 +93,7 @@ const NAV_ITEMS = [
   { to: "/historico" as const, Icon: History, label: "Histórico" },
   { to: "/notas" as const, Icon: NotebookPen, label: "Notas" },
   { to: "/sobre" as const, Icon: Info, label: "Sobre" },
-  { to: "/contato" as const, Icon: Mail, label: "Contato" },
+  { to: "/perguntas" as const, Icon: BookOpen, label: "Perguntas e dicas" },
 ];
 
 interface PageBannerProps {
@@ -158,7 +167,7 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
       <header className="topbar">
         <Link to="/" className="logo">
           <span className="logo-mark" aria-hidden="true">
-            <Cpu className="h-4 w-4" />
+            <img src={logoAsset} alt="" width={42} height={42} />
           </span>
           PC<span>Orçamento</span>
           <small>v1.0</small>
@@ -174,14 +183,25 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
         </nav>
 
         <div className="topbar-actions">
-          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Alternar tema">
+          <Button
+            variant="ghost"
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Alternar tema"
+          >
             <span className="theme-icon">
-              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              {theme === "dark" ? (
+                <Sun className="h-3.5 w-3.5" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" />
+              )}
             </span>
             <span className="theme-label">{theme === "dark" ? "Claro" : "Escuro"}</span>
-          </button>
+          </Button>
           <div className="nav-dropdown" ref={dropdownRef}>
-            <button
+            <Button
+              variant="ghost"
               type="button"
               className="nav-dropdown-btn"
               onClick={(e) => {
@@ -193,7 +213,7 @@ export function AppShell({ children, narrow = false, withFooter = false }: AppSh
               <Menu className="h-3.5 w-3.5" />
               <span>Menu</span>
               <ChevronDown className={`arrow h-3.5 w-3.5 ${menuOpen ? "open" : ""}`} />
-            </button>
+            </Button>
             <nav className={`nav-menu ${menuOpen ? "open" : ""}`} aria-label="Navegação mobile">
               {NAV_ITEMS.map(({ to, Icon, label }) => {
                 const isActive = pathname === to;

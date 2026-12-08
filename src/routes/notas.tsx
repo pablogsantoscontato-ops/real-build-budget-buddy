@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { Copy, FileDown, FileText, NotebookPen, Save, ShieldCheck, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -10,9 +11,17 @@ export const Route = createFileRoute("/notas")({
   head: () => ({
     meta: [
       { title: "Orçamento PC · Notas" },
-      { name: "description", content: "Bloco de notas com salvamento automático para especificações técnicas e ideias da sua build." },
+      {
+        name: "description",
+        content:
+          "Bloco de notas com salvamento automático para especificações técnicas e ideias da sua build.",
+      },
       { property: "og:title", content: "Orçamento PC · Notas" },
-      { property: "og:description", content: "Bloco de notas com salvamento automático para especificações técnicas e ideias da sua build." },
+      {
+        property: "og:description",
+        content:
+          "Bloco de notas com salvamento automático para especificações técnicas e ideias da sua build.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -91,7 +100,12 @@ function NotasPage() {
       showToast("⚠️", "A nota já está vazia!");
       return;
     }
-    if (!window.confirm("Tem certeza que deseja excluir toda a nota?\n\nEsta ação não pode ser desfeita!")) return;
+    if (
+      !window.confirm(
+        "Tem certeza que deseja excluir toda a nota?\n\nEsta ação não pode ser desfeita!",
+      )
+    )
+      return;
     setTexto("");
     localStorage.removeItem(STORAGE_KEYS.notas);
     setTextoExportado(null);
@@ -108,7 +122,10 @@ function NotasPage() {
         title="Bloco de Notas"
         description="Registre especificações, observações de fornecedores e requisitos técnicos com salvamento automático."
         badges={[
-          { icon: <NotebookPen className="h-3.5 w-3.5" />, label: `Até ${LIMITE_NOTAS} caracteres` },
+          {
+            icon: <NotebookPen className="h-3.5 w-3.5" />,
+            label: `Até ${LIMITE_NOTAS} caracteres`,
+          },
           { icon: <Save className="h-3.5 w-3.5" />, label: "Salvamento automático" },
           { icon: <ShieldCheck className="h-3.5 w-3.5" />, label: "Dados locais" },
         ]}
@@ -127,22 +144,42 @@ function NotasPage() {
             <span>{status}</span>
           </div>
           <div className="btn-group-acoes">
-            <button type="button" className="pc-btn pc-btn-accent pc-btn-sm" onClick={handleCopiar}>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-accent pc-btn-sm"
+              onClick={handleCopiar}
+            >
               <Copy className="h-3.5 w-3.5" />
               Copiar
-            </button>
-            <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={handleGerarTexto}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-text pc-btn-sm"
+              onClick={handleGerarTexto}
+            >
               <FileText className="h-3.5 w-3.5" />
               Gerar Texto
-            </button>
-            <button type="button" className="pc-btn pc-btn-recuperar pc-btn-sm" onClick={handleExportarPDF}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-document pc-btn-sm"
+              onClick={handleExportarPDF}
+            >
               <FileDown className="h-3.5 w-3.5" />
               Exportar PDF
-            </button>
-            <button type="button" className="pc-btn pc-btn-outline-light pc-btn-sm" onClick={handleExcluir}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-outline-light pc-btn-sm"
+              onClick={handleExcluir}
+            >
               <Trash2 className="h-3.5 w-3.5" />
               Excluir
-            </button>
+            </Button>
           </div>
         </div>
 

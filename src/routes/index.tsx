@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   AlertTriangle,
@@ -53,9 +54,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Orçamento PC · Início" },
-      { name: "description", content: "Adicione componentes, defina orçamento máximo e organize sua build de PC em tempo real." },
+      {
+        name: "description",
+        content:
+          "Adicione componentes, defina orçamento máximo e organize sua build de PC em tempo real.",
+      },
       { property: "og:title", content: "Orçamento PC · Início" },
-      { property: "og:description", content: "Adicione componentes, defina orçamento máximo e organize sua build de PC em tempo real." },
+      {
+        property: "og:description",
+        content:
+          "Adicione componentes, defina orçamento máximo e organize sua build de PC em tempo real.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -70,7 +79,9 @@ function IndexPage() {
   const [hydrated, setHydrated] = useState(false);
   const [orcamentoTexto, setOrcamentoTexto] = useState("");
   const [valoresTexto, setValoresTexto] = useState<Record<number, string>>({});
-  const [camposInvalidos, setCamposInvalidos] = useState<Record<number, Record<string, boolean>>>({});
+  const [camposInvalidos, setCamposInvalidos] = useState<Record<number, Record<string, boolean>>>(
+    {},
+  );
 
   useEffect(() => {
     const iniciais = loadLinhasInicial();
@@ -171,7 +182,10 @@ function IndexPage() {
     const next = [...linhas];
     next.splice(idx + 1, 0, nova);
     setLinhas(next);
-    setValoresTexto((prev) => ({ ...prev, [novoId]: nova.valor > 0 ? formatarMoedaBRL(nova.valor) : "" }));
+    setValoresTexto((prev) => ({
+      ...prev,
+      [novoId]: nova.valor > 0 ? formatarMoedaBRL(nova.valor) : "",
+    }));
     showToast("📋", "Linha duplicada!");
   };
 
@@ -245,13 +259,17 @@ function IndexPage() {
       const inv = getCamposInvalidos(l);
       if (Object.keys(inv).length > 0) {
         novosInvalidos[l.id] = inv;
-        Object.keys(inv).forEach((campo) => erros.push(`Linha ${idx + 1}: ${nomes[campo] || campo}`));
+        Object.keys(inv).forEach((campo) =>
+          erros.push(`Linha ${idx + 1}: ${nomes[campo] || campo}`),
+        );
       }
     });
 
     if (erros.length > 0) {
       setCamposInvalidos(novosInvalidos);
-      window.alert(`Os seguintes campos obrigatórios estão vazios ou inválidos:\n\n${erros.join("\n")}`);
+      window.alert(
+        `Os seguintes campos obrigatórios estão vazios ou inválidos:\n\n${erros.join("\n")}`,
+      );
       return;
     }
 
@@ -292,14 +310,46 @@ function IndexPage() {
 
   return (
     <AppShell>
-      <datalist id="dl-categorias">{CATEGORIAS.map((o) => <option key={o} value={o} />)}</datalist>
-      <datalist id="dl-marcas">{MARCAS.map((o) => <option key={o} value={o} />)}</datalist>
-      <datalist id="dl-compat">{COMPATIBILIDADES.map((o) => <option key={o} value={o} />)}</datalist>
-      <datalist id="dl-lojas">{LOJAS.map((o) => <option key={o} value={o} />)}</datalist>
-      <datalist id="dl-rgb">{RGB_OPCOES.map((o) => <option key={o} value={o} />)}</datalist>
-      <datalist id="dl-cores">{CORES.map((o) => <option key={o} value={o} />)}</datalist>
-      <datalist id="dl-prioridades">{PRIORIDADES.map((o) => <option key={o} value={o} />)}</datalist>
-      <datalist id="dl-status">{STATUS_OPCOES.map((o) => <option key={o} value={o} />)}</datalist>
+      <datalist id="dl-categorias">
+        {CATEGORIAS.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      <datalist id="dl-marcas">
+        {MARCAS.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      <datalist id="dl-compat">
+        {COMPATIBILIDADES.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      <datalist id="dl-lojas">
+        {LOJAS.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      <datalist id="dl-rgb">
+        {RGB_OPCOES.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      <datalist id="dl-cores">
+        {CORES.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      <datalist id="dl-prioridades">
+        {PRIORIDADES.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      <datalist id="dl-status">
+        {STATUS_OPCOES.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
 
       <PageBanner
         eyebrow="Hardware Specification Studio"
@@ -327,28 +377,53 @@ function IndexPage() {
 
         <div className="barra-acoes">
           <div className="btn-group">
-            <button type="button" className="pc-btn pc-btn-success" onClick={adicionarLinha}>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-success"
+              onClick={adicionarLinha}
+            >
               <Plus className="h-4 w-4" />
               Adicionar Linha
-            </button>
-            <button type="button" className={`btn-toggle ${allSelected ? "marcado" : ""}`} onClick={alternarTodos}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className={`btn-toggle ${allSelected ? "marcado" : ""}`}
+              onClick={alternarTodos}
+            >
               {allSelected ? <Square className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
               <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
-            </button>
-            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-danger"
+              onClick={excluirSelecionados}
+            >
               <Trash2 className="h-3.5 w-3.5" />
               Excluir Selecionados
-            </button>
-            <button type="button" className="pc-btn pc-btn-warning" onClick={limparTabela}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-warning"
+              onClick={limparTabela}
+            >
               <RotateCcw className="h-3.5 w-3.5" />
               Limpar Tudo
-            </button>
+            </Button>
           </div>
           <div className="btn-group">
-            <button type="button" className="pc-btn pc-btn-primary" onClick={confirmarEnviar}>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-primary"
+              onClick={confirmarEnviar}
+            >
               <span>Confirmar e enviar para Detalhes</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -358,18 +433,36 @@ function IndexPage() {
               <tr>
                 <th>#</th>
                 <th>
-                  <input type="checkbox" className="pc-checkbox" checked={allSelected} onChange={alternarTodos} aria-label="Selecionar todos" />
+                  <input
+                    type="checkbox"
+                    className="pc-checkbox"
+                    checked={allSelected}
+                    onChange={alternarTodos}
+                    aria-label="Selecionar todos"
+                  />
                 </th>
-                <th>Categoria <span className="obrigatorio">*</span></th>
-                <th>Marca <span className="obrigatorio">*</span></th>
-                <th>Modelo/Nome <span className="obrigatorio">*</span></th>
-                <th>Compatibilidade <span className="obrigatorio">*</span></th>
+                <th>
+                  Categoria <span className="obrigatorio">*</span>
+                </th>
+                <th>
+                  Marca <span className="obrigatorio">*</span>
+                </th>
+                <th>
+                  Modelo/Nome <span className="obrigatorio">*</span>
+                </th>
+                <th>
+                  Compatibilidade <span className="obrigatorio">*</span>
+                </th>
                 <th>Garantia</th>
-                <th>Loja <span className="obrigatorio">*</span></th>
+                <th>
+                  Loja <span className="obrigatorio">*</span>
+                </th>
                 <th>Link</th>
                 <th>RGB</th>
                 <th>Cor</th>
-                <th>Qtd <span className="obrigatorio">*</span></th>
+                <th>
+                  Qtd <span className="obrigatorio">*</span>
+                </th>
                 <th>Valor R$</th>
                 <th>Prioridade</th>
                 <th>Status</th>
@@ -382,8 +475,13 @@ function IndexPage() {
             <tbody>
               {linhas.length === 0 ? (
                 <tr>
-                  <td colSpan={19} data-full="true" className="py-10 text-center text-muted-foreground">
-                    Nenhum componente adicionado. Clique em &ldquo;Adicionar Linha&rdquo; para começar.
+                  <td
+                    colSpan={19}
+                    data-full="true"
+                    className="py-10 text-center text-muted-foreground"
+                  >
+                    Nenhum componente adicionado. Clique em &ldquo;Adicionar Linha&rdquo; para
+                    começar.
                   </td>
                 </tr>
               ) : (
@@ -391,52 +489,137 @@ function IndexPage() {
                   const inv = camposInvalidos[l.id] || {};
                   return (
                     <tr key={l.id} className={l.selecionado ? "selecionado" : ""}>
-                      <td data-label="Item" className="text-center font-semibold text-muted-foreground">{idx + 1}</td>
+                      <td
+                        data-label="Item"
+                        className="text-center font-semibold text-muted-foreground"
+                      >
+                        {idx + 1}
+                      </td>
                       <td className="text-center">
                         <input
                           type="checkbox"
                           className="pc-checkbox"
                           checked={l.selecionado}
-                          onChange={() => setLinhas((prev) => prev.map((r) => (r.id === l.id ? { ...r, selecionado: !r.selecionado } : r)))}
+                          onChange={() =>
+                            setLinhas((prev) =>
+                              prev.map((r) =>
+                                r.id === l.id ? { ...r, selecionado: !r.selecionado } : r,
+                              ),
+                            )
+                          }
                           aria-label={`Selecionar item ${idx + 1}`}
                         />
                       </td>
                       <td data-label="Categoria">
-                        <input type="text" list="dl-categorias" value={l.categoria} onChange={(e) => atualizarCampo(l.id, "categoria", e.target.value)} placeholder="Digite ou selecione..." className={`pc-input ${inv["categoria"] ? "invalido" : ""}`} />
+                        <input
+                          type="text"
+                          list="dl-categorias"
+                          value={l.categoria}
+                          onChange={(e) => atualizarCampo(l.id, "categoria", e.target.value)}
+                          placeholder="Digite ou selecione..."
+                          className={`pc-input ${inv["categoria"] ? "invalido" : ""}`}
+                        />
                       </td>
                       <td data-label="Marca">
-                        <input type="text" list="dl-marcas" value={l.marca} onChange={(e) => atualizarCampo(l.id, "marca", e.target.value)} placeholder="Digite ou selecione..." className={`pc-input ${inv["marca"] ? "invalido" : ""}`} />
+                        <input
+                          type="text"
+                          list="dl-marcas"
+                          value={l.marca}
+                          onChange={(e) => atualizarCampo(l.id, "marca", e.target.value)}
+                          placeholder="Digite ou selecione..."
+                          className={`pc-input ${inv["marca"] ? "invalido" : ""}`}
+                        />
                       </td>
                       <td data-label="Modelo / Nome" data-full="true" className="col-wide">
-                        <input type="text" value={l.modelo} maxLength={LIMITES_TEXTO["modelo"]} onChange={(e) => atualizarCampo(l.id, "modelo", e.target.value)} placeholder="Ex: Ryzen 5 5600" className={`pc-input ${inv["modelo"] ? "invalido" : ""}`} />
+                        <input
+                          type="text"
+                          value={l.modelo}
+                          maxLength={LIMITES_TEXTO["modelo"]}
+                          onChange={(e) => atualizarCampo(l.id, "modelo", e.target.value)}
+                          placeholder="Ex: Ryzen 5 5600"
+                          className={`pc-input ${inv["modelo"] ? "invalido" : ""}`}
+                        />
                       </td>
                       <td data-label="Compatibilidade">
-                        <input type="text" list="dl-compat" value={l.compatibilidade} onChange={(e) => atualizarCampo(l.id, "compatibilidade", e.target.value)} placeholder="Digite ou selecione..." className={`pc-input ${inv["compatibilidade"] ? "invalido" : ""}`} />
+                        <input
+                          type="text"
+                          list="dl-compat"
+                          value={l.compatibilidade}
+                          onChange={(e) => atualizarCampo(l.id, "compatibilidade", e.target.value)}
+                          placeholder="Digite ou selecione..."
+                          className={`pc-input ${inv["compatibilidade"] ? "invalido" : ""}`}
+                        />
                       </td>
                       <td data-label="Garantia">
-                        <input type="text" value={l.garantia} maxLength={LIMITES_TEXTO["garantia"]} onChange={(e) => atualizarCampo(l.id, "garantia", e.target.value)} placeholder="Ex: 12 meses" className="pc-input" />
+                        <input
+                          type="text"
+                          value={l.garantia}
+                          maxLength={LIMITES_TEXTO["garantia"]}
+                          onChange={(e) => atualizarCampo(l.id, "garantia", e.target.value)}
+                          placeholder="Ex: 12 meses"
+                          className="pc-input"
+                        />
                       </td>
                       <td data-label="Loja">
-                        <input type="text" list="dl-lojas" value={l.loja} onChange={(e) => atualizarCampo(l.id, "loja", e.target.value)} placeholder="Digite ou selecione..." className={`pc-input ${inv["loja"] ? "invalido" : ""}`} />
+                        <input
+                          type="text"
+                          list="dl-lojas"
+                          value={l.loja}
+                          onChange={(e) => atualizarCampo(l.id, "loja", e.target.value)}
+                          placeholder="Digite ou selecione..."
+                          className={`pc-input ${inv["loja"] ? "invalido" : ""}`}
+                        />
                       </td>
                       <td data-label="Link" data-full="true" className="col-wide">
-                        <input type="text" value={l.link} maxLength={LIMITES_TEXTO["link"]} onChange={(e) => atualizarCampo(l.id, "link", e.target.value)} placeholder="https://..." className="pc-input" />
+                        <input
+                          type="text"
+                          value={l.link}
+                          maxLength={LIMITES_TEXTO["link"]}
+                          onChange={(e) => atualizarCampo(l.id, "link", e.target.value)}
+                          placeholder="https://..."
+                          className="pc-input"
+                        />
                       </td>
                       <td data-label="RGB">
-                        <input type="text" list="dl-rgb" value={l.rgb} maxLength={LIMITES_TEXTO["rgb"]} onChange={(e) => atualizarCampo(l.id, "rgb", e.target.value)} placeholder="Selecione..." className="pc-input" />
+                        <input
+                          type="text"
+                          list="dl-rgb"
+                          value={l.rgb}
+                          maxLength={LIMITES_TEXTO["rgb"]}
+                          onChange={(e) => atualizarCampo(l.id, "rgb", e.target.value)}
+                          placeholder="Selecione..."
+                          className="pc-input"
+                        />
                       </td>
                       <td data-label="Cor">
-                        <input type="text" list="dl-cores" value={l.cor} maxLength={LIMITES_TEXTO["cor"]} onChange={(e) => atualizarCampo(l.id, "cor", e.target.value)} placeholder="Digite ou selecione..." className="pc-input" />
+                        <input
+                          type="text"
+                          list="dl-cores"
+                          value={l.cor}
+                          maxLength={LIMITES_TEXTO["cor"]}
+                          onChange={(e) => atualizarCampo(l.id, "cor", e.target.value)}
+                          placeholder="Digite ou selecione..."
+                          className="pc-input"
+                        />
                       </td>
                       <td data-label="Qtd">
-                        <input type="number" min={1} max={MAX_QUANTIDADE} value={l.quantidade} onChange={(e) => atualizarQuantidade(l.id, e.target.value)} className={`pc-input ${inv["quantidade"] ? "invalido" : ""}`} />
+                        <input
+                          type="number"
+                          min={1}
+                          max={MAX_QUANTIDADE}
+                          value={l.quantidade}
+                          onChange={(e) => atualizarQuantidade(l.id, e.target.value)}
+                          className={`pc-input ${inv["quantidade"] ? "invalido" : ""}`}
+                        />
                       </td>
                       <td data-label="Valor (R$)">
                         <input
                           type="text"
                           inputMode="decimal"
                           autoComplete="off"
-                          value={valoresTexto[l.id] ?? (l.valor > 0 ? formatarMoedaBRL(l.valor) : "")}
+                          value={
+                            valoresTexto[l.id] ?? (l.valor > 0 ? formatarMoedaBRL(l.valor) : "")
+                          }
                           onChange={(e) => atualizarValor(l.id, e.target.value)}
                           onBlur={() => finalizarValor(l.id)}
                           placeholder="R$ 0,00"
@@ -444,33 +627,78 @@ function IndexPage() {
                         />
                       </td>
                       <td data-label="Prioridade">
-                        <input type="text" list="dl-prioridades" value={l.prioridade} onChange={(e) => atualizarCampo(l.id, "prioridade", e.target.value)} placeholder="Selecione..." className="pc-input" />
+                        <input
+                          type="text"
+                          list="dl-prioridades"
+                          value={l.prioridade}
+                          onChange={(e) => atualizarCampo(l.id, "prioridade", e.target.value)}
+                          placeholder="Selecione..."
+                          className="pc-input"
+                        />
                       </td>
                       <td data-label="Status">
-                        <input type="text" list="dl-status" value={l.status} maxLength={LIMITES_TEXTO["status"]} onChange={(e) => atualizarCampo(l.id, "status", e.target.value)} placeholder="Selecione..." className="pc-input" />
+                        <input
+                          type="text"
+                          list="dl-status"
+                          value={l.status}
+                          maxLength={LIMITES_TEXTO["status"]}
+                          onChange={(e) => atualizarCampo(l.id, "status", e.target.value)}
+                          placeholder="Selecione..."
+                          className="pc-input"
+                        />
                       </td>
                       <td data-label="Data da compra">
-                        <input type="date" value={l.dataCompra} onChange={(e) => atualizarCampo(l.id, "dataCompra", e.target.value)} className="pc-input" />
+                        <input
+                          type="date"
+                          value={l.dataCompra}
+                          onChange={(e) => atualizarCampo(l.id, "dataCompra", e.target.value)}
+                          className="pc-input"
+                        />
                       </td>
                       <td data-label="Observações" data-full="true" className="col-wide">
-                        <input type="text" value={l.observacoes} maxLength={LIMITES_TEXTO["observacoes"]} onChange={(e) => atualizarCampo(l.id, "observacoes", e.target.value)} placeholder="Obs..." className="pc-input" />
+                        <input
+                          type="text"
+                          value={l.observacoes}
+                          maxLength={LIMITES_TEXTO["observacoes"]}
+                          onChange={(e) => atualizarCampo(l.id, "observacoes", e.target.value)}
+                          placeholder="Obs..."
+                          className="pc-input"
+                        />
                       </td>
                       <td data-label="Compatível?">
-                        <select value={l.compativel} onChange={(e) => atualizarCampo(l.id, "compativel", e.target.value)} className="pc-select">
+                        <select
+                          value={l.compativel}
+                          onChange={(e) => atualizarCampo(l.id, "compativel", e.target.value)}
+                          className="pc-select"
+                        >
                           <option value="">Selecione...</option>
                           {COMPATIVEL_OPCOES.map((op) => (
-                            <option key={op} value={op}>{op}</option>
+                            <option key={op} value={op}>
+                              {op}
+                            </option>
                           ))}
                         </select>
                       </td>
                       <td data-label="Ações" data-full="true">
                         <div className="row-actions">
-                          <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={() => duplicarLinha(l.id)} aria-label="Duplicar linha">
+                          <Button
+                            variant="ghost"
+                            type="button"
+                            className="pc-btn pc-btn-primary pc-btn-sm"
+                            onClick={() => duplicarLinha(l.id)}
+                            aria-label="Duplicar linha"
+                          >
                             <Copy className="h-3.5 w-3.5" />
-                          </button>
-                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirLinha(l.id)} aria-label="Excluir linha">
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            type="button"
+                            className="pc-btn pc-btn-danger pc-btn-sm"
+                            onClick={() => excluirLinha(l.id)}
+                            aria-label="Excluir linha"
+                          >
                             <X className="h-3.5 w-3.5" />
-                          </button>
+                          </Button>
                         </div>
                       </td>
                     </tr>
@@ -497,10 +725,15 @@ function IndexPage() {
                 className="pc-input input-money"
               />
             </label>
-            <button type="button" className="pc-btn pc-btn-primary" onClick={confirmarEnviar}>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-primary"
+              onClick={confirmarEnviar}
+            >
               <span>Confirmar e enviar para Detalhes</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
 
           <div className="resumo-grid">
@@ -525,7 +758,9 @@ function IndexPage() {
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Saldo Disponível
               </div>
-              <div className={`valor ${resumo.orcamento === 0 ? "neutro" : resumo.sobrou >= 0 ? (resumo.sobrou <= resumo.orcamento * 0.1 ? "neutro" : "positivo") : "negativo"}`}>
+              <div
+                className={`valor ${resumo.orcamento === 0 ? "neutro" : resumo.sobrou >= 0 ? (resumo.sobrou <= resumo.orcamento * 0.1 ? "neutro" : "positivo") : "negativo"}`}
+              >
                 {resumo.orcamento === 0
                   ? "R$ 0,00"
                   : resumo.sobrou >= 0
@@ -538,7 +773,9 @@ function IndexPage() {
                 <AlertTriangle className="h-3.5 w-3.5" />
                 Excedente
               </div>
-              <div className={`valor ${resumo.orcamento === 0 ? "neutro" : resumo.passou > 0 ? "negativo" : "positivo"}`}>
+              <div
+                className={`valor ${resumo.orcamento === 0 ? "neutro" : resumo.passou > 0 ? "negativo" : "positivo"}`}
+              >
                 {resumo.orcamento === 0
                   ? "R$ 0,00"
                   : resumo.passou > 0
@@ -552,10 +789,15 @@ function IndexPage() {
             <div className="mt-4">
               <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span>Utilização do orçamento</span>
-                <span className="font-mono">{Math.round((resumo.total / resumo.orcamento) * 100)}%</span>
+                <span className="font-mono">
+                  {Math.round((resumo.total / resumo.orcamento) * 100)}%
+                </span>
               </div>
               <div className="budget-progress-track">
-                <div className={`budget-progress-fill ${progressClass}`} style={{ width: `${utilizacaoPct}%` }} />
+                <div
+                  className={`budget-progress-fill ${progressClass}`}
+                  style={{ width: `${utilizacaoPct}%` }}
+                />
               </div>
             </div>
           )}

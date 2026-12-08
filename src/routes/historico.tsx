@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -33,9 +34,15 @@ export const Route = createFileRoute("/historico")({
   head: () => ({
     meta: [
       { title: "Orçamento PC · Histórico" },
-      { name: "description", content: "Visualize, recupere e exporte todos os orçamentos de PC salvos localmente." },
+      {
+        name: "description",
+        content: "Visualize, recupere e exporte todos os orçamentos de PC salvos localmente.",
+      },
       { property: "og:title", content: "Orçamento PC · Histórico" },
-      { property: "og:description", content: "Visualize, recupere e exporte todos os orçamentos de PC salvos localmente." },
+      {
+        property: "og:description",
+        content: "Visualize, recupere e exporte todos os orçamentos de PC salvos localmente.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -86,7 +93,11 @@ function HistoricoPage() {
       return;
     }
     const dataStr = new Date(item.data || item.timestamp || Date.now()).toLocaleString("pt-BR");
-    if (!window.confirm(`Deseja recuperar o orçamento de ${dataStr} com ${item.linhas.length} componentes?\n\nIsso substituirá os dados atuais no início.`)) {
+    if (
+      !window.confirm(
+        `Deseja recuperar o orçamento de ${dataStr} com ${item.linhas.length} componentes?\n\nIsso substituirá os dados atuais no início.`,
+      )
+    ) {
       return;
     }
     const linhasLimpas = item.linhas.map((l) => ({ ...l, selecionado: false }));
@@ -150,7 +161,9 @@ function HistoricoPage() {
     }
     if (
       naoSel.length > 0 &&
-      !window.confirm(`Ainda existem ${naoSel.length} orçamento(s) não selecionados. Prosseguir apenas com os ${sel.length} selecionado(s)?`)
+      !window.confirm(
+        `Ainda existem ${naoSel.length} orçamento(s) não selecionados. Prosseguir apenas com os ${sel.length} selecionado(s)?`,
+      )
     ) {
       return null;
     }
@@ -196,39 +209,71 @@ function HistoricoPage() {
             Orçamentos Salvos
           </h2>
           <div>
-            <span className="pc-badge">{historico.length} orçamento{historico.length === 1 ? "" : "s"}</span>
+            <span className="pc-badge">
+              {historico.length} orçamento{historico.length === 1 ? "" : "s"}
+            </span>
             <span className="badge-selecionados">{selecionadosCount} selecionados</span>
           </div>
         </div>
 
         <div className="barra-acoes">
           <div className="btn-group">
-            <button type="button" className={`btn-toggle ${allSelected ? "marcado" : ""}`} onClick={alternarTodos}>
+            <Button
+              variant="ghost"
+              type="button"
+              className={`btn-toggle ${allSelected ? "marcado" : ""}`}
+              onClick={alternarTodos}
+            >
               {allSelected ? <Square className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
               <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
-            </button>
-            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-danger"
+              onClick={excluirSelecionados}
+            >
               <Trash2 className="h-3.5 w-3.5" />
               Excluir Selecionados
-            </button>
-            <button type="button" className="pc-btn pc-btn-warning" onClick={limparHistorico}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-warning"
+              onClick={limparHistorico}
+            >
               <RotateCcw className="h-3.5 w-3.5" />
               Limpar Tudo
-            </button>
+            </Button>
           </div>
           <div className="btn-group">
-            <button type="button" className="pc-btn pc-btn-success" onClick={handleExportarPDF}>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-document"
+              onClick={handleExportarPDF}
+            >
               <FileDown className="h-3.5 w-3.5" />
               Exportar PDF
-            </button>
-            <button type="button" className="pc-btn pc-btn-primary" onClick={handleGerarTexto}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-text"
+              onClick={handleGerarTexto}
+            >
               <FileText className="h-3.5 w-3.5" />
               Gerar Texto
-            </button>
-            <button type="button" className="pc-btn pc-btn-recuperar" onClick={recuperarSelecionado}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-recuperar"
+              onClick={recuperarSelecionado}
+            >
               <RefreshCw className="h-3.5 w-3.5" />
               Recuperar
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -238,10 +283,15 @@ function HistoricoPage() {
             <h3>Nenhum orçamento salvo</h3>
             <p>Volte ao início e crie seu primeiro orçamento.</p>
             <div className="mt-5">
-              <button type="button" className="pc-btn pc-btn-primary" onClick={() => void navigate({ to: "/" })}>
+              <Button
+                variant="ghost"
+                type="button"
+                className="pc-btn pc-btn-primary"
+                onClick={() => void navigate({ to: "/" })}
+              >
                 <ArrowLeft className="h-4 w-4" />
                 Ir para o Início
-              </button>
+              </Button>
             </div>
           </div>
         ) : textoExportado ? (
@@ -256,7 +306,15 @@ function HistoricoPage() {
               <thead>
                 <tr>
                   <th>#</th>
-                  <th><input type="checkbox" className="pc-checkbox" checked={allSelected} onChange={alternarTodos} aria-label="Selecionar todos" /></th>
+                  <th>
+                    <input
+                      type="checkbox"
+                      className="pc-checkbox"
+                      checked={allSelected}
+                      onChange={alternarTodos}
+                      aria-label="Selecionar todos"
+                    />
+                  </th>
                   <th>Data</th>
                   <th>Componentes</th>
                   <th>Total</th>
@@ -270,38 +328,74 @@ function HistoricoPage() {
                   const total = item.total || calcularTotalLinhas(item.linhas || []);
                   const orcamento = item.orcamentoMaximo || 0;
                   const dentro = orcamento - total >= 0;
-                  const dataStr = new Date(item.data || item.timestamp || Date.now()).toLocaleString("pt-BR");
+                  const dataStr = new Date(
+                    item.data || item.timestamp || Date.now(),
+                  ).toLocaleString("pt-BR");
                   return (
                     <tr key={item.id ?? idx} className={item.selecionado ? "selecionado" : ""}>
-                      <td data-label="Item" className="text-center font-semibold text-muted-foreground">{idx + 1}</td>
+                      <td
+                        data-label="Item"
+                        className="text-center font-semibold text-muted-foreground"
+                      >
+                        {idx + 1}
+                      </td>
                       <td className="text-center">
                         <input
                           type="checkbox"
                           className="pc-checkbox"
                           checked={Boolean(item.selecionado)}
-                          onChange={() => atualizar(historico.map((h) => (h.id === item.id ? { ...h, selecionado: !h.selecionado } : h)))}
+                          onChange={() =>
+                            atualizar(
+                              historico.map((h) =>
+                                h.id === item.id ? { ...h, selecionado: !h.selecionado } : h,
+                              ),
+                            )
+                          }
                         />
                       </td>
                       <td data-label="Data">{dataStr}</td>
                       <td data-label="Componentes">{item.linhas?.length || 0} itens</td>
                       <td data-label="Total">R$ {fmt2(total)}</td>
                       <td data-label="Orçamento Máx">R$ {fmt2(orcamento)}</td>
-                      <td data-label="Situação" className={dentro ? "font-semibold text-[var(--green)]" : "font-semibold text-[var(--danger)]"}>
+                      <td
+                        data-label="Situação"
+                        className={
+                          dentro
+                            ? "font-semibold text-[var(--green)]"
+                            : "font-semibold text-[var(--danger)]"
+                        }
+                      >
                         {dentro ? "Dentro do teto" : "Excedeu"}
                       </td>
                       <td data-label="Ações" data-full="true">
                         <div className="row-actions">
-                          <button type="button" className="pc-btn pc-btn-primary pc-btn-sm" onClick={() => setModalItem(item)}>
+                          <Button
+                            variant="ghost"
+                            type="button"
+                            className="pc-btn pc-btn-primary pc-btn-sm"
+                            onClick={() => setModalItem(item)}
+                          >
                             <Eye className="h-3.5 w-3.5" />
                             Ver
-                          </button>
-                          <button type="button" className="pc-btn pc-btn-recuperar pc-btn-sm" onClick={() => recuperarOrcamento(item)}>
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            type="button"
+                            className="pc-btn pc-btn-recuperar pc-btn-sm"
+                            onClick={() => recuperarOrcamento(item)}
+                          >
                             <RefreshCw className="h-3.5 w-3.5" />
                             Recuperar
-                          </button>
-                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirOrcamento(item.id)} aria-label="Excluir orçamento">
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            type="button"
+                            className="pc-btn pc-btn-danger pc-btn-sm"
+                            onClick={() => excluirOrcamento(item.id)}
+                            aria-label="Excluir orçamento"
+                          >
                             <X className="h-3.5 w-3.5" />
-                          </button>
+                          </Button>
                         </div>
                       </td>
                     </tr>
@@ -314,13 +408,34 @@ function HistoricoPage() {
       </section>
 
       {modalItem && (
-        <div className="modal-overlay" onClick={(e) => { if (e.target === e.currentTarget) setModalItem(null); }}>
-          <div className="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div
+          className="modal-overlay"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModalItem(null);
+          }}
+        >
+          <div
+            className="modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-titulo"
+          >
             <div className="modal-header">
-              <h2 id="modal-titulo">Orçamento — {new Date(modalItem.data || modalItem.timestamp || Date.now()).toLocaleString("pt-BR")}</h2>
-              <button type="button" className="modal-close" onClick={() => setModalItem(null)} aria-label="Fechar modal">
+              <h2 id="modal-titulo">
+                Orçamento —{" "}
+                {new Date(modalItem.data || modalItem.timestamp || Date.now()).toLocaleString(
+                  "pt-BR",
+                )}
+              </h2>
+              <Button
+                variant="ghost"
+                type="button"
+                className="modal-close"
+                onClick={() => setModalItem(null)}
+                aria-label="Fechar modal"
+              >
                 <X className="h-5 w-5" />
-              </button>
+              </Button>
             </div>
             <div className="modal-body">
               {(() => {
@@ -330,12 +445,19 @@ function HistoricoPage() {
                 return (
                   <>
                     <div className="mb-4 rounded-xl border border-border bg-secondary p-4">
-                      <p><strong>Orçamento Máximo:</strong> R$ {fmt2(orc)}</p>
-                      <p><strong>Total:</strong> R$ {fmt2(total)}</p>
-                      <p className={diff >= 0 ? "text-[var(--success)]" : "text-[var(--danger)]"}>
-                        <strong>{diff >= 0 ? "Saldo disponível" : "Excedente"}:</strong> R$ {fmt2(Math.abs(diff))}
+                      <p>
+                        <strong>Orçamento Máximo:</strong> R$ {fmt2(orc)}
                       </p>
-                      <p><strong>Total de itens:</strong> {modalItem.linhas?.length || 0}</p>
+                      <p>
+                        <strong>Total:</strong> R$ {fmt2(total)}
+                      </p>
+                      <p className={diff >= 0 ? "text-[var(--success)]" : "text-[var(--danger)]"}>
+                        <strong>{diff >= 0 ? "Saldo disponível" : "Excedente"}:</strong> R${" "}
+                        {fmt2(Math.abs(diff))}
+                      </p>
+                      <p>
+                        <strong>Total de itens:</strong> {modalItem.linhas?.length || 0}
+                      </p>
                     </div>
                     <h3 className="mb-3 font-bold">Componentes</h3>
                     {(modalItem.linhas || []).map((l, i) => {
@@ -344,15 +466,37 @@ function HistoricoPage() {
                       return (
                         <div key={l.id ?? i} className="item">
                           <div className="titulo-item">
-                            <span className="num-destaque">[{i + 1}]</span> {l.categoria || "Sem categoria"} - {l.modelo || "Sem modelo"}
+                            <span className="num-destaque">[{i + 1}]</span>{" "}
+                            {l.categoria || "Sem categoria"} - {l.modelo || "Sem modelo"}
                           </div>
-                          <div className="detalhe"><span className="label">Marca</span><span className="valor">{l.marca || "—"}</span></div>
-                          <div className="detalhe"><span className="label">Compatibilidade</span><span className="valor">{l.compatibilidade || "—"}</span></div>
-                          <div className="detalhe"><span className="label">Loja</span><span className="valor">{l.loja || "—"}</span></div>
-                          <div className="detalhe"><span className="label">Quantidade</span><span className="valor">{qtd}</span></div>
-                          <div className="detalhe"><span className="label">Valor unitário</span><span className="valor">R$ {fmt2(valor)}</span></div>
-                          <div className="detalhe"><span className="label">Subtotal</span><span className="valor">R$ {fmt2(valor * qtd)}</span></div>
-                          <div className="detalhe"><span className="label">Compatível</span><span className="valor">{l.compativel || "—"}</span></div>
+                          <div className="detalhe">
+                            <span className="label">Marca</span>
+                            <span className="valor">{l.marca || "—"}</span>
+                          </div>
+                          <div className="detalhe">
+                            <span className="label">Compatibilidade</span>
+                            <span className="valor">{l.compatibilidade || "—"}</span>
+                          </div>
+                          <div className="detalhe">
+                            <span className="label">Loja</span>
+                            <span className="valor">{l.loja || "—"}</span>
+                          </div>
+                          <div className="detalhe">
+                            <span className="label">Quantidade</span>
+                            <span className="valor">{qtd}</span>
+                          </div>
+                          <div className="detalhe">
+                            <span className="label">Valor unitário</span>
+                            <span className="valor">R$ {fmt2(valor)}</span>
+                          </div>
+                          <div className="detalhe">
+                            <span className="label">Subtotal</span>
+                            <span className="valor">R$ {fmt2(valor * qtd)}</span>
+                          </div>
+                          <div className="detalhe">
+                            <span className="label">Compatível</span>
+                            <span className="valor">{l.compativel || "—"}</span>
+                          </div>
                         </div>
                       );
                     })}

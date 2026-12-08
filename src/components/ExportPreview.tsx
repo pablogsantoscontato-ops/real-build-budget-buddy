@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Copy, Download, X } from "lucide-react";
 import { baixarArquivoTxt, copiarTextoClipboard } from "@/lib/export-utils";
 import { useApp } from "./AppShell";
@@ -9,7 +10,12 @@ interface ExportPreviewProps {
   onClose: () => void;
 }
 
-export function ExportPreview({ texto, filename, copyLabel = "Copiar Texto", onClose }: ExportPreviewProps) {
+export function ExportPreview({
+  texto,
+  filename,
+  copyLabel = "Copiar Texto",
+  onClose,
+}: ExportPreviewProps) {
   const { showToast } = useApp();
 
   const handleCopy = async () => {
@@ -29,18 +35,28 @@ export function ExportPreview({ texto, filename, copyLabel = "Copiar Texto", onC
   return (
     <div className="mt-4">
       <div className="mb-3 flex flex-wrap gap-3">
-        <button type="button" className="pc-btn pc-btn-accent" onClick={handleCopy}>
+        <Button variant="ghost" type="button" className="pc-btn pc-btn-accent" onClick={handleCopy}>
           <Copy className="h-3.5 w-3.5" />
           {copyLabel}
-        </button>
-        <button type="button" className="pc-btn pc-btn-primary" onClick={handleDownload}>
+        </Button>
+        <Button
+          variant="ghost"
+          type="button"
+          className="pc-btn pc-btn-primary"
+          onClick={handleDownload}
+        >
           <Download className="h-3.5 w-3.5" />
           Baixar TXT
-        </button>
-        <button type="button" className="pc-btn pc-btn-outline-light" onClick={onClose}>
+        </Button>
+        <Button
+          variant="ghost"
+          type="button"
+          className="pc-btn pc-btn-outline-light"
+          onClick={onClose}
+        >
           <X className="h-3.5 w-3.5" />
           Fechar
-        </button>
+        </Button>
       </div>
       <pre className="export-text">{texto}</pre>
     </div>

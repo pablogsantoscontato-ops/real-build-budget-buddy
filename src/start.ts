@@ -31,5 +31,6 @@ const csrfMiddleware = createCsrfMiddleware({
 // user-managed Supabase project is connected, no middleware here sets Authorization, and the
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
+  // Intentionally no bearer middleware: this app uses only browser-local data.
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

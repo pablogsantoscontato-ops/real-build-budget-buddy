@@ -8,11 +8,12 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppProviders } from "@/components/AppShell";
+const SupportChat = lazy(() => import("@/components/SupportChat"));
 
 function NotFoundComponent() {
   return (
@@ -80,10 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Orçamento PC" },
-      { name: "description", content: "Monte, organize e exporte orçamentos de PC com controle financeiro em tempo real." },
+      {
+        name: "description",
+        content:
+          "Monte, organize e exporte orçamentos de PC com controle financeiro em tempo real.",
+      },
       { name: "author", content: "Pablo Gonçalves Santos" },
       { property: "og:title", content: "Orçamento PC" },
-      { property: "og:description", content: "Monte, organize e exporte orçamentos de PC com controle financeiro em tempo real." },
+      {
+        property: "og:description",
+        content:
+          "Monte, organize e exporte orçamentos de PC com controle financeiro em tempo real.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -105,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -136,6 +145,9 @@ function RootComponent() {
       <AppProviders>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <Suspense fallback={null}>
+          <SupportChat />
+        </Suspense>
       </AppProviders>
     </QueryClientProvider>
   );

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the support knowledge shared between the help page and the local reply engine so advice matches the app.
+- Keep one browser-persisted UIMessage conversation in the root support widget so route changes do not reset it.
+- Generate support replies only from the browser-safe local intent engine; no inference endpoint or Cloud auth middleware is used.
+- Load the support UI lazily so its markdown dependencies do not block the budget editor.
+- Prerender every public content route because all personalized state is restored in the browser, allowing static hosting without a server.

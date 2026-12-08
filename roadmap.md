@@ -1,6 +1,11 @@
 # Roadmap
-
-- [x] Design premium corporativo
-- [x] Créditos atualizados
-- [x] Verde sálvia no lugar do laranja
-- [x] Animações interativas
+- [x] Logo metálica PC aprovada e favicon
+- [x] Laranja suave, cores por ação e movimento leve ao rolar
+- [x] Créditos Pablo Santos · Lovable + Claude
+- [x] Perguntas e dicas no lugar de Contato
+- [x] Chatbot local com filtros e limpar conversa (uma conversa, salva no navegador)
+- [x] Verificação desktop/celular, modo offline, PDF/TXT e 10 testes
+- [x] Retirar chamadas de IA externa e middleware Cloud
+- [x] Configurar pré-renderização das seis páginas públicas
+- [ ] Publicar e verificar no GitHub Pages (depende do repositório e endereço de hospedagem)
+- [ ] Remover Cloud já criado (usuário: Mais → Banco de dados → Gerenciar → Configurações → Remover; exclusão permanente)

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   AlertTriangle,
@@ -34,9 +35,17 @@ export const Route = createFileRoute("/detalhes")({
   head: () => ({
     meta: [
       { title: "Orçamento PC · Detalhes" },
-      { name: "description", content: "Visualize, gerencie e exporte todos os componentes do seu orçamento em PDF ou TXT." },
+      {
+        name: "description",
+        content:
+          "Visualize, gerencie e exporte todos os componentes do seu orçamento em PDF ou TXT.",
+      },
       { property: "og:title", content: "Orçamento PC · Detalhes" },
-      { property: "og:description", content: "Visualize, gerencie e exporte todos os componentes do seu orçamento em PDF ou TXT." },
+      {
+        property: "og:description",
+        content:
+          "Visualize, gerencie e exporte todos os componentes do seu orçamento em PDF ou TXT.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -119,7 +128,9 @@ function DetalhesPage() {
     }
     if (
       naoSelecionados.length > 0 &&
-      !window.confirm(`Ainda existem ${naoSelecionados.length} item(ns) não selecionados. Prosseguir apenas com os ${selecionados.length} selecionado(s)?`)
+      !window.confirm(
+        `Ainda existem ${naoSelecionados.length} item(ns) não selecionados. Prosseguir apenas com os ${selecionados.length} selecionado(s)?`,
+      )
     ) {
       return null;
     }
@@ -178,32 +189,62 @@ function DetalhesPage() {
 
         <div className="barra-acoes">
           <div className="btn-group">
-            <button type="button" className={`btn-toggle ${allSelected ? "marcado" : ""}`} onClick={alternarTodos}>
+            <Button
+              variant="ghost"
+              type="button"
+              className={`btn-toggle ${allSelected ? "marcado" : ""}`}
+              onClick={alternarTodos}
+            >
               {allSelected ? <Square className="h-4 w-4" /> : <CheckSquare className="h-4 w-4" />}
               <span>{allSelected ? "Desmarcar Todos" : "Marcar Todos"}</span>
-            </button>
-            <button type="button" className="pc-btn pc-btn-danger" onClick={excluirSelecionados}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-danger"
+              onClick={excluirSelecionados}
+            >
               <Trash2 className="h-3.5 w-3.5" />
               Excluir Selecionados
-            </button>
-            <button type="button" className="pc-btn pc-btn-warning" onClick={limparTabela}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-warning"
+              onClick={limparTabela}
+            >
               <RotateCcw className="h-3.5 w-3.5" />
               Limpar Tudo
-            </button>
+            </Button>
           </div>
           <div className="btn-group">
-            <button type="button" className="pc-btn pc-btn-success" onClick={handleExportarPDF}>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-document"
+              onClick={handleExportarPDF}
+            >
               <FileDown className="h-3.5 w-3.5" />
               Exportar PDF
-            </button>
-            <button type="button" className="pc-btn pc-btn-primary" onClick={handleGerarTexto}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-text"
+              onClick={handleGerarTexto}
+            >
               <FileText className="h-3.5 w-3.5" />
               Gerar Orçamento
-            </button>
-            <button type="button" className="pc-btn pc-btn-outline" onClick={() => void navigate({ to: "/" })}>
+            </Button>
+            <Button
+              variant="ghost"
+              type="button"
+              className="pc-btn pc-btn-outline"
+              onClick={() => void navigate({ to: "/" })}
+            >
               <ArrowLeft className="h-3.5 w-3.5" />
               Voltar
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -213,10 +254,15 @@ function DetalhesPage() {
             <h3>Nenhum orçamento encontrado</h3>
             <p>Volte ao início e crie um orçamento primeiro.</p>
             <div className="mt-5">
-              <button type="button" className="pc-btn pc-btn-primary" onClick={() => void navigate({ to: "/" })}>
+              <Button
+                variant="ghost"
+                type="button"
+                className="pc-btn pc-btn-primary"
+                onClick={() => void navigate({ to: "/" })}
+              >
                 <ArrowLeft className="h-4 w-4" />
                 Ir para o Início
-              </button>
+              </Button>
             </div>
           </div>
         ) : textoExportado ? (
@@ -233,7 +279,15 @@ function DetalhesPage() {
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th><input type="checkbox" className="pc-checkbox" checked={allSelected} onChange={alternarTodos} aria-label="Selecionar todos" /></th>
+                    <th>
+                      <input
+                        type="checkbox"
+                        className="pc-checkbox"
+                        checked={allSelected}
+                        onChange={alternarTodos}
+                        aria-label="Selecionar todos"
+                      />
+                    </th>
                     <th>Categoria</th>
                     <th>Marca</th>
                     <th>Modelo/Nome</th>
@@ -256,44 +310,97 @@ function DetalhesPage() {
                 <tbody>
                   {linhas.map((l, idx) => (
                     <tr key={l.id} className={l.selecionado ? "selecionado" : ""}>
-                      <td data-label="Item" className="text-center font-semibold text-muted-foreground">{idx + 1}</td>
+                      <td
+                        data-label="Item"
+                        className="text-center font-semibold text-muted-foreground"
+                      >
+                        {idx + 1}
+                      </td>
                       <td className="text-center">
                         <input
                           type="checkbox"
                           className="pc-checkbox"
                           checked={l.selecionado}
-                          onChange={() => atualizarLinhas(linhas.map((r) => (r.id === l.id ? { ...r, selecionado: !r.selecionado } : r)))}
+                          onChange={() =>
+                            atualizarLinhas(
+                              linhas.map((r) =>
+                                r.id === l.id ? { ...r, selecionado: !r.selecionado } : r,
+                              ),
+                            )
+                          }
                         />
                       </td>
-                      <td data-label="Categoria"><div className="campo-detalhe">{l.categoria || "-"}</div></td>
-                      <td data-label="Marca"><div className="campo-detalhe">{l.marca || "-"}</div></td>
-                      <td data-label="Modelo / Nome" data-full="true"><div className="campo-detalhe">{l.modelo || "-"}</div></td>
-                      <td data-label="Compatibilidade"><div className="campo-detalhe">{l.compatibilidade || "-"}</div></td>
-                      <td data-label="Garantia"><div className="campo-detalhe">{l.garantia || "-"}</div></td>
-                      <td data-label="Loja"><div className="campo-detalhe">{l.loja || "-"}</div></td>
+                      <td data-label="Categoria">
+                        <div className="campo-detalhe">{l.categoria || "-"}</div>
+                      </td>
+                      <td data-label="Marca">
+                        <div className="campo-detalhe">{l.marca || "-"}</div>
+                      </td>
+                      <td data-label="Modelo / Nome" data-full="true">
+                        <div className="campo-detalhe">{l.modelo || "-"}</div>
+                      </td>
+                      <td data-label="Compatibilidade">
+                        <div className="campo-detalhe">{l.compatibilidade || "-"}</div>
+                      </td>
+                      <td data-label="Garantia">
+                        <div className="campo-detalhe">{l.garantia || "-"}</div>
+                      </td>
+                      <td data-label="Loja">
+                        <div className="campo-detalhe">{l.loja || "-"}</div>
+                      </td>
                       <td data-label="Link" data-full="true">
                         {l.link?.trim() ? (
                           <div className="campo-detalhe campo-detalhe-link">
-                            <a href={l.link} target="_blank" rel="noreferrer">{l.link}</a>
+                            <a href={l.link} target="_blank" rel="noreferrer">
+                              {l.link}
+                            </a>
                           </div>
                         ) : (
                           <div className="campo-detalhe">—</div>
                         )}
                       </td>
-                      <td data-label="RGB"><div className="campo-detalhe">{l.rgb || "-"}</div></td>
-                      <td data-label="Cor"><div className="campo-detalhe">{l.cor || "-"}</div></td>
-                      <td data-label="Qtd"><div className="campo-detalhe">{l.quantidade || 1}</div></td>
-                      <td data-label="Valor (R$)"><div className="campo-detalhe">R$ {fmt2(Number(l.valor) || 0)}</div></td>
-                      <td data-label="Prioridade"><div className="campo-detalhe">{l.prioridade || "-"}</div></td>
-                      <td data-label="Status"><div className="campo-detalhe">{l.status || "-"}</div></td>
-                      <td data-label="Data da compra"><div className="campo-detalhe">{l.dataCompra ? new Date(`${l.dataCompra}T00:00:00`).toLocaleDateString("pt-BR") : "-"}</div></td>
-                      <td data-label="Compatível?"><div className="campo-detalhe">{l.compativel || "-"}</div></td>
-                      <td data-label="Observações" data-full="true"><div className="campo-detalhe">{l.observacoes || "-"}</div></td>
+                      <td data-label="RGB">
+                        <div className="campo-detalhe">{l.rgb || "-"}</div>
+                      </td>
+                      <td data-label="Cor">
+                        <div className="campo-detalhe">{l.cor || "-"}</div>
+                      </td>
+                      <td data-label="Qtd">
+                        <div className="campo-detalhe">{l.quantidade || 1}</div>
+                      </td>
+                      <td data-label="Valor (R$)">
+                        <div className="campo-detalhe">R$ {fmt2(Number(l.valor) || 0)}</div>
+                      </td>
+                      <td data-label="Prioridade">
+                        <div className="campo-detalhe">{l.prioridade || "-"}</div>
+                      </td>
+                      <td data-label="Status">
+                        <div className="campo-detalhe">{l.status || "-"}</div>
+                      </td>
+                      <td data-label="Data da compra">
+                        <div className="campo-detalhe">
+                          {l.dataCompra
+                            ? new Date(`${l.dataCompra}T00:00:00`).toLocaleDateString("pt-BR")
+                            : "-"}
+                        </div>
+                      </td>
+                      <td data-label="Compatível?">
+                        <div className="campo-detalhe">{l.compativel || "-"}</div>
+                      </td>
+                      <td data-label="Observações" data-full="true">
+                        <div className="campo-detalhe">{l.observacoes || "-"}</div>
+                      </td>
                       <td data-label="Ações" data-full="true">
                         <div className="row-actions">
-                          <button type="button" className="pc-btn pc-btn-danger pc-btn-sm" onClick={() => excluirLinha(l.id)} aria-label="Excluir item">
+                          <Button
+                            variant="ghost"
+                            type="button"
+                            className="pc-btn pc-btn-danger pc-btn-sm"
+                            onClick={() => excluirLinha(l.id)}
+                            aria-label="Excluir item"
+                          >
                             <X className="h-3.5 w-3.5" />
-                          </button>
+                          </Button>
                         </div>
                       </td>
                     </tr>
@@ -305,24 +412,42 @@ function DetalhesPage() {
             <div className="mt-5 border-t border-border pt-5">
               <div className="resumo-grid">
                 <div className="resumo-item">
-                  <div className="label"><Layers className="h-3.5 w-3.5" /> Componentes</div>
+                  <div className="label">
+                    <Layers className="h-3.5 w-3.5" /> Componentes
+                  </div>
                   <div className="valor">{linhas.length}</div>
                 </div>
                 <div className="resumo-item">
-                  <div className="label"><Target className="h-3.5 w-3.5" /> Orçamento Máximo</div>
+                  <div className="label">
+                    <Target className="h-3.5 w-3.5" /> Orçamento Máximo
+                  </div>
                   <div className="valor">R$ {fmt2(orcamento)}</div>
                 </div>
                 <div className="resumo-item">
-                  <div className="label"><Wallet className="h-3.5 w-3.5" /> Total Atual</div>
-                  <div className={`valor ${total > orcamento ? "negativo" : total <= orcamento * 0.8 ? "positivo" : "neutro"}`}>R$ {fmt2(total)}</div>
+                  <div className="label">
+                    <Wallet className="h-3.5 w-3.5" /> Total Atual
+                  </div>
+                  <div
+                    className={`valor ${total > orcamento ? "negativo" : total <= orcamento * 0.8 ? "positivo" : "neutro"}`}
+                  >
+                    R$ {fmt2(total)}
+                  </div>
                 </div>
                 <div className="resumo-item">
-                  <div className="label"><CheckCircle2 className="h-3.5 w-3.5" /> Saldo Disponível</div>
-                  <div className={`valor ${sobrou >= 0 ? "positivo" : "negativo"}`}>R$ {sobrou >= 0 ? fmt2(sobrou) : "0,00"}</div>
+                  <div className="label">
+                    <CheckCircle2 className="h-3.5 w-3.5" /> Saldo Disponível
+                  </div>
+                  <div className={`valor ${sobrou >= 0 ? "positivo" : "negativo"}`}>
+                    R$ {sobrou >= 0 ? fmt2(sobrou) : "0,00"}
+                  </div>
                 </div>
                 <div className="resumo-item">
-                  <div className="label"><AlertTriangle className="h-3.5 w-3.5" /> Excedente</div>
-                  <div className={`valor ${passou > 0 ? "negativo" : "positivo"}`}>R$ {passou > 0 ? fmt2(passou) : "0,00"}</div>
+                  <div className="label">
+                    <AlertTriangle className="h-3.5 w-3.5" /> Excedente
+                  </div>
+                  <div className={`valor ${passou > 0 ? "negativo" : "positivo"}`}>
+                    R$ {passou > 0 ? fmt2(passou) : "0,00"}
+                  </div>
                 </div>
               </div>
             </div>

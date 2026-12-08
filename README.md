@@ -1,6 +1,14 @@
-# Welcome to your Lovable project
+# PC Orçamento
 
 This project was built with [Lovable](https://lovable.dev).
+
+## Atendimento local
+
+Atlas consulta uma biblioteca de respostas dentro do próprio código. Não usa IA externa, API, chaves ou cobrança por mensagem. A conversa, os orçamentos e as notas são salvos no navegador e não sincronizam entre aparelhos. Perguntas sem resposta cadastrada recebem uma indicação clara dessa limitação.
+
+## Hospedagem estática
+
+As seis páginas estão configuradas para pré-renderização em HTML. GitHub Pages não executa o servidor: publique apenas os arquivos estáticos gerados, nunca o código-fonte ou a pasta de servidor. A publicação no GitHub Pages ainda não está configurada; o caminho-base precisa corresponder ao domínio ou à pasta do repositório escolhidos. A imagem da logo e a fotografia são arquivos locais empacotados no site.
 
 ## Build with Lovable
 
