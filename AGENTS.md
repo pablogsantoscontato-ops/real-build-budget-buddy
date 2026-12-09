@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,6 +28,7 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 - Keep support articles, intent keywords, suggestions and external PDF review guidance in the shared browser-safe knowledge module so help, Atlas and exports agree.
@@ -35,4 +37,5 @@ use the editor.
 - Load the support UI lazily so its markdown dependencies do not block the budget editor.
 - Prerender every public content route because all personalized state is restored in the browser, allowing static hosting without a server.
 - Gate the repository basepath with GITHUB_PAGES and prepare only dist/client for Pages; this preserves root-based Lovable hosting and excludes server bundles from static deployment.
-- Keep the public static route list shared by prerendering, packaging and the 404 redirect; redirect only known pages to their directory indexes so missing assets never become HTML.
+- Keep the public route list shared by prerendering and packaging, and use a TanStack SPA shell for identical root and 404 documents; a copied SSR home document cannot reliably hydrate a different requested route.
+- Install development dependencies with Bun in Pages CI and disable Nitro deployment for that target; Vite must exist at build time while only static client files are uploaded.

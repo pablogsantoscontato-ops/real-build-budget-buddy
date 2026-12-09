@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_ORCAMENTO,
   MAX_PRECO,
+  EXEMPLOS_INICIAIS,
   calcularResumo,
   centavos,
   criarLinha,
@@ -27,17 +28,47 @@ describe("Regras de orçamento e moeda BRL", () => {
     expect(mascararMoeda("1000000,00", MAX_ORCAMENTO).excedeu).toBe(true);
   });
 
-  it("calcula total, sobrou e passou considerando selecionados quando houver", () => {
+  it("calcula total, sobrou e passou apenas dos selecionados", () => {
     const l1 = { ...criarLinha(1), valor: 1000, quantidade: 2, selecionado: true };
     const l2 = { ...criarLinha(2), valor: 500, quantidade: 1, selecionado: false };
     const comSelecao = calcularResumo([l1, l2], 3000);
     expect(comSelecao.total).toBe(2000);
     expect(comSelecao.sobrou).toBe(1000);
     expect(comSelecao.passou).toBe(-1000);
+  });
 
-    const semSelecao = calcularResumo([{ ...l1, selecionado: false }, l2], 2000);
-    expect(semSelecao.total).toBe(2500);
-    expect(semSelecao.passou).toBe(500);
+  it("zera o total quando as peças de exemplo de R$ 7.954,00 estão desmarcadas", () => {
+    const linhas = EXEMPLOS_INICIAIS.map((ex, i) => ({ ...criarLinha(i + 1), ...ex }));
+    expect(
+      calcularResumo(
+        linhas.map((l) => ({ ...l, selecionado: true })),
+        10000,
+      ).total,
+    ).toBe(7954);
+    expect(calcularResumo(linhas, 10000)).toEqual({
+      total: 0,
+      orcamento: 10000,
+      sobrou: 10000,
+      passou: -10000,
+      selecionadasCount: 0,
+    });
+    expect(calcularResumo([], 0).total).toBe(0);
+  });
+
+  it("recalcula após mudar seleção, preço e quantidade e volta a zero ao desmarcar", () => {
+    const l1 = { ...criarLinha(1), valor: 1000, quantidade: 2, selecionado: true };
+    const l2 = { ...criarLinha(2), valor: 500, quantidade: 1, selecionado: false };
+    expect(calcularResumo([l1, l2], 3000).total).toBe(2000);
+    const alterada = { ...l1, valor: 1200, quantidade: 3 };
+    expect(calcularResumo([alterada, l2], 3000)).toEqual({
+      total: 3600,
+      orcamento: 3000,
+      sobrou: -600,
+      passou: 600,
+      selecionadasCount: 1,
+    });
+    expect(calcularResumo([alterada, { ...l2, selecionado: true }], 3000).total).toBe(4100);
+    expect(calcularResumo([{ ...alterada, selecionado: false }, l2], 3000).total).toBe(0);
   });
 
   it("valida os 6 campos obrigatórios da linha", () => {

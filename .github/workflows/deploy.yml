@@ -22,19 +22,20 @@ jobs:
     steps:
       - name: Obter código
         uses: actions/checkout@v4
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - name: Configurar Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: "24"
-          cache: npm
+          bun-version: latest
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Instalar dependências
-        run: npm ci
+        env:
+          NODE_ENV: development
+        run: bun install --frozen-lockfile
       - name: Gerar site
-        run: npm run build
+        run: bun run build
       - name: Preparar somente os arquivos estáticos
-        run: node scripts/prepare-pages.mjs
+        run: bun scripts/prepare-pages.mjs
       - name: Enviar site estático
         uses: actions/upload-pages-artifact@v3
         with:

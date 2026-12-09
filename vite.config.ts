@@ -11,16 +11,25 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { GITHUB_PAGES_BASE, PUBLIC_PAGE_PATHS } from "./src/lib/github-pages";
 
 // GitHub's workflow opts into the repository subpath; Lovable preview stays at /.
-const base = process.env["GITHUB_PAGES"] === "true" ? GITHUB_PAGES_BASE : "/";
+const githubPages = process.env["GITHUB_PAGES"] === "true";
+const base = githubPages ? GITHUB_PAGES_BASE : "/";
 
 export default defineConfig({
   vite: { base },
+  // SSR is used only to generate HTML; no server deployment is needed for Pages.
+  ...(githubPages ? { nitro: false as const } : {}),
   tanstackStart: {
     router: { basepath: base },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    pages: PUBLIC_PAGE_PATHS.map((page) => ({ path: `${base}${page}` })),
+    pages: PUBLIC_PAGE_PATHS.filter((page) => !githubPages || page !== "").map((page) => ({
+      path: `${base}${page}`,
+    })),
+    // A root-only shell hydrates the actual requested URL, unlike a copied SSR home page.
+    ...(githubPages
+      ? { spa: { enabled: true, maskPath: base, prerender: { outputPath: `${base}_shell` } } }
+      : {}),
     prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false },
   },
 });

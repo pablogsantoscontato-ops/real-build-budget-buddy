@@ -53,62 +53,262 @@ export const LIMITES_TEXTO: Record<string, number> = {
 };
 
 export const CATEGORIAS = [
-  "Processador", "Placa de Vídeo", "Memória RAM", "SSD", "Fonte",
-  "Gabinete", "Water Cooler", "Ventoinha", "Monitor", "Teclado",
-  "Mouse", "Mousepad", "Headset", "Microfone", "Webcam",
-  "Caixa de Som", "Mesa", "Cadeira", "Braço Articulado", "Cabo",
-  "Extra 1", "Extra 2",
+  "Processador",
+  "Placa de Vídeo",
+  "Memória RAM",
+  "SSD",
+  "Fonte",
+  "Gabinete",
+  "Water Cooler",
+  "Ventoinha",
+  "Monitor",
+  "Teclado",
+  "Mouse",
+  "Mousepad",
+  "Headset",
+  "Microfone",
+  "Webcam",
+  "Caixa de Som",
+  "Mesa",
+  "Cadeira",
+  "Braço Articulado",
+  "Cabo",
+  "Extra 1",
+  "Extra 2",
 ];
 
 export const MARCAS = [
-  "AMD", "Intel", "NVIDIA", "ASUS", "MSI", "Gigabyte", "ASRock",
-  "Corsair", "Kingston", "XPG", "EVGA", "Redragon", "Logitech",
-  "Razer", "HyperX", "BenQ", "AOC", "Dell", "LG", "Fifine",
-  "Mancer", "Zotac", "Palit", "Galax", "Duex", "HP", "JBL",
-  "Attack Shark", "Ajazz", "T-Dagger", "PNY", "Team Group",
-  "Lenovo", "Intelbras",
+  "AMD",
+  "Intel",
+  "NVIDIA",
+  "ASUS",
+  "MSI",
+  "Gigabyte",
+  "ASRock",
+  "Corsair",
+  "Kingston",
+  "XPG",
+  "EVGA",
+  "Redragon",
+  "Logitech",
+  "Razer",
+  "HyperX",
+  "BenQ",
+  "AOC",
+  "Dell",
+  "LG",
+  "Fifine",
+  "Mancer",
+  "Zotac",
+  "Palit",
+  "Galax",
+  "Duex",
+  "HP",
+  "JBL",
+  "Attack Shark",
+  "Ajazz",
+  "T-Dagger",
+  "PNY",
+  "Team Group",
+  "Lenovo",
+  "Intelbras",
 ];
 
 export const CORES = [
-  "Preto", "Branco", "Prata", "Cinza", "Vermelho", "Azul", "Verde",
-  "Amarelo", "Laranja", "Roxo", "Rosa", "Dourado", "Cobre",
-  "Transparente", "RGB", "ARGB", "Preto/Branco", "Branco/Preto",
+  "Preto",
+  "Branco",
+  "Prata",
+  "Cinza",
+  "Vermelho",
+  "Azul",
+  "Verde",
+  "Amarelo",
+  "Laranja",
+  "Roxo",
+  "Rosa",
+  "Dourado",
+  "Cobre",
+  "Transparente",
+  "RGB",
+  "ARGB",
+  "Preto/Branco",
+  "Branco/Preto",
 ];
 
 export const COMPATIBILIDADES = [
-  "AM4", "AM5", "LGA1700", "LGA1851", "DDR4", "DDR5",
-  "PCIe 3.0", "PCIe 4.0", "PCIe 5.0", "SATA III", "M.2",
-  "NVMe", "ATX", "Micro-ATX", "Mini-ITX", "E-ATX", "SFX",
-  "120mm", "140mm", "HDMI", "HDMI 2.1", "DisplayPort",
-  "DisplayPort 1.4", "USB", "USB 2.0", "USB 3.0", "USB-C",
-  "Bluetooth", "Wireless", "P2", "XLR", "PCIe", "VESA 75x75",
-  "VESA 100x100", "Bivolt", "110V", "220V",
+  "AM4",
+  "AM5",
+  "LGA1700",
+  "LGA1851",
+  "DDR4",
+  "DDR5",
+  "PCIe 3.0",
+  "PCIe 4.0",
+  "PCIe 5.0",
+  "SATA III",
+  "M.2",
+  "NVMe",
+  "ATX",
+  "Micro-ATX",
+  "Mini-ITX",
+  "E-ATX",
+  "SFX",
+  "120mm",
+  "140mm",
+  "HDMI",
+  "HDMI 2.1",
+  "DisplayPort",
+  "DisplayPort 1.4",
+  "USB",
+  "USB 2.0",
+  "USB 3.0",
+  "USB-C",
+  "Bluetooth",
+  "Wireless",
+  "P2",
+  "XLR",
+  "PCIe",
+  "VESA 75x75",
+  "VESA 100x100",
+  "Bivolt",
+  "110V",
+  "220V",
 ];
 
 export const LOJAS = [
-  "KaBuM!", "Pichau", "TerabyteShop", "Amazon", "Mercado Livre",
-  "Shopee", "Magazine Luiza", "Casas Bahia", "Fast Shop",
-  "Kalunga", "ChipArt", "GK Info Store", "Patoloco", "WAZ",
-  "Oficina dos Bits", "AliExpress Brasil",
+  "KaBuM!",
+  "Pichau",
+  "TerabyteShop",
+  "Amazon",
+  "Mercado Livre",
+  "Shopee",
+  "Magazine Luiza",
+  "Casas Bahia",
+  "Fast Shop",
+  "Kalunga",
+  "ChipArt",
+  "GK Info Store",
+  "Patoloco",
+  "WAZ",
+  "Oficina dos Bits",
+  "AliExpress Brasil",
 ];
 
 export const RGB_OPCOES = ["Não", "RGB", "ARGB"];
 export const PRIORIDADES = ["Alta", "Média", "Baixa", "Essencial", "Futuro Upgrade"];
 export const STATUS_OPCOES = [
-  "Comprando", "Pesquisando", "Encontrado", "Em promoção",
-  "Aguardando Dinheiro", "Carrinho", "Enviado", "Entregue",
-  "Comprado", "Instalado", "Testado", "Troca/Upgrade futuro",
-  "Cancelado", "Planejando", "Pronto",
+  "Comprando",
+  "Pesquisando",
+  "Encontrado",
+  "Em promoção",
+  "Aguardando Dinheiro",
+  "Carrinho",
+  "Enviado",
+  "Entregue",
+  "Comprado",
+  "Instalado",
+  "Testado",
+  "Troca/Upgrade futuro",
+  "Cancelado",
+  "Planejando",
+  "Pronto",
 ];
 export const COMPATIVEL_OPCOES = ["Sim", "Não", "Analisar com IA"];
 
-export const EXEMPLOS_INICIAIS: Omit<ComponenteLinha, "id" | "selecionado" | "garantia" | "observacoes" | "compativel">[] = [
-  { categoria: "Processador", marca: "AMD", modelo: "Ryzen 7 5700X", compatibilidade: "AM4", loja: "KaBuM!", link: "https://www.kabum.com.br", rgb: "Não", cor: "Preto", quantidade: 1, valor: 1899.0, prioridade: "Alta", status: "Pesquisando", dataCompra: "2026-01-15" },
-  { categoria: "Placa de Vídeo", marca: "NVIDIA", modelo: "RTX 4060 Ti", compatibilidade: "PCIe 4.0", loja: "Pichau", link: "https://www.pichau.com.br", rgb: "RGB", cor: "Preto", quantidade: 1, valor: 3499.0, prioridade: "Alta", status: "Comprando", dataCompra: "2026-01-20" },
-  { categoria: "Memória RAM", marca: "Corsair", modelo: "Vengeance LPX 32GB (2x16)", compatibilidade: "DDR4", loja: "Amazon", link: "https://www.amazon.com.br", rgb: "Não", cor: "Preto", quantidade: 1, valor: 899.0, prioridade: "Média", status: "Encontrado", dataCompra: "2026-01-10" },
-  { categoria: "SSD", marca: "Kingston", modelo: "NV2 1TB M.2", compatibilidade: "NVMe", loja: "TerabyteShop", link: "https://www.terabyteshop.com.br", rgb: "Não", cor: "Preto", quantidade: 1, valor: 459.0, prioridade: "Média", status: "Carrinho", dataCompra: "2026-01-18" },
-  { categoria: "Fonte", marca: "Corsair", modelo: "RM750e 750W", compatibilidade: "ATX", loja: "KaBuM!", link: "https://www.kabum.com.br", rgb: "Não", cor: "Preto", quantidade: 1, valor: 759.0, prioridade: "Alta", status: "Pesquisando", dataCompra: "2026-01-22" },
-  { categoria: "Gabinete", marca: "Redragon", modelo: "Wideload Pro", compatibilidade: "ATX", loja: "Pichau", link: "https://www.pichau.com.br", rgb: "ARGB", cor: "Preto", quantidade: 1, valor: 439.0, prioridade: "Baixa", status: "Planejando", dataCompra: "" },
+export const EXEMPLOS_INICIAIS: Omit<
+  ComponenteLinha,
+  "id" | "selecionado" | "garantia" | "observacoes" | "compativel"
+>[] = [
+  {
+    categoria: "Processador",
+    marca: "AMD",
+    modelo: "Ryzen 7 5700X",
+    compatibilidade: "AM4",
+    loja: "KaBuM!",
+    link: "https://www.kabum.com.br",
+    rgb: "Não",
+    cor: "Preto",
+    quantidade: 1,
+    valor: 1899.0,
+    prioridade: "Alta",
+    status: "Pesquisando",
+    dataCompra: "2026-01-15",
+  },
+  {
+    categoria: "Placa de Vídeo",
+    marca: "NVIDIA",
+    modelo: "RTX 4060 Ti",
+    compatibilidade: "PCIe 4.0",
+    loja: "Pichau",
+    link: "https://www.pichau.com.br",
+    rgb: "RGB",
+    cor: "Preto",
+    quantidade: 1,
+    valor: 3499.0,
+    prioridade: "Alta",
+    status: "Comprando",
+    dataCompra: "2026-01-20",
+  },
+  {
+    categoria: "Memória RAM",
+    marca: "Corsair",
+    modelo: "Vengeance LPX 32GB (2x16)",
+    compatibilidade: "DDR4",
+    loja: "Amazon",
+    link: "https://www.amazon.com.br",
+    rgb: "Não",
+    cor: "Preto",
+    quantidade: 1,
+    valor: 899.0,
+    prioridade: "Média",
+    status: "Encontrado",
+    dataCompra: "2026-01-10",
+  },
+  {
+    categoria: "SSD",
+    marca: "Kingston",
+    modelo: "NV2 1TB M.2",
+    compatibilidade: "NVMe",
+    loja: "TerabyteShop",
+    link: "https://www.terabyteshop.com.br",
+    rgb: "Não",
+    cor: "Preto",
+    quantidade: 1,
+    valor: 459.0,
+    prioridade: "Média",
+    status: "Carrinho",
+    dataCompra: "2026-01-18",
+  },
+  {
+    categoria: "Fonte",
+    marca: "Corsair",
+    modelo: "RM750e 750W",
+    compatibilidade: "ATX",
+    loja: "KaBuM!",
+    link: "https://www.kabum.com.br",
+    rgb: "Não",
+    cor: "Preto",
+    quantidade: 1,
+    valor: 759.0,
+    prioridade: "Alta",
+    status: "Pesquisando",
+    dataCompra: "2026-01-22",
+  },
+  {
+    categoria: "Gabinete",
+    marca: "Redragon",
+    modelo: "Wideload Pro",
+    compatibilidade: "ATX",
+    loja: "Pichau",
+    link: "https://www.pichau.com.br",
+    rgb: "ARGB",
+    cor: "Preto",
+    quantidade: 1,
+    valor: 439.0,
+    prioridade: "Baixa",
+    status: "Planejando",
+    dataCompra: "",
+  },
 ];
 
 export function centavos(n: number | string | undefined): number {
@@ -133,22 +333,38 @@ export function formatarMoedaBRL(valor: number): string {
 
 export function parseMoedaBRL(valor: string): number {
   if (!valor) return 0;
-  const limpo = valor.replace(/[R$\s]/g, "").replace(/\./g, "").replace(",", ".");
+  const limpo = valor
+    .replace(/[R$\s]/g, "")
+    .replace(/\./g, "")
+    .replace(",", ".");
   return parseFloat(limpo) || 0;
 }
 
-export function mascararMoeda(bruto: string, maximo: number): { formatado: string; numero: number; excedeu: boolean } {
+export function mascararMoeda(
+  bruto: string,
+  maximo: number,
+): { formatado: string; numero: number; excedeu: boolean } {
   const limpo = bruto.replace(/[^\d,]/g, "");
   const posVirgula = limpo.indexOf(",");
   let inteiro = posVirgula === -1 ? limpo : limpo.slice(0, posVirgula);
-  const decimal = posVirgula === -1 ? null : limpo.slice(posVirgula + 1).replace(/,/g, "").slice(0, 2);
+  const decimal =
+    posVirgula === -1
+      ? null
+      : limpo
+          .slice(posVirgula + 1)
+          .replace(/,/g, "")
+          .slice(0, 2);
   inteiro = inteiro.replace(/^0+(?=\d)/, "");
   if (inteiro === "" && decimal === null) return { formatado: "", numero: 0, excedeu: false };
   if (inteiro === "") inteiro = "0";
   const numero = centavos(parseFloat(`${inteiro}.${decimal || "0"}`) || 0);
   if (numero > maximo) return { formatado: "", numero, excedeu: true };
   const inteiroFmt = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  return { formatado: `R$ ${inteiroFmt}${decimal === null ? "" : `,${decimal}`}`, numero, excedeu: false };
+  return {
+    formatado: `R$ ${inteiroFmt}${decimal === null ? "" : `,${decimal}`}`,
+    numero,
+    excedeu: false,
+  };
 }
 
 export function criarLinha(id: number): ComponenteLinha {
@@ -176,14 +392,16 @@ export function criarLinha(id: number): ComponenteLinha {
 
 export function calcularTotalLinhas(linhas: ComponenteLinha[]): number {
   return centavos(
-    linhas.reduce((sum, l) => sum + centavos((Number(l.valor) || 0) * (Math.floor(Number(l.quantidade)) || 1)), 0),
+    linhas.reduce(
+      (sum, l) => sum + centavos((Number(l.valor) || 0) * (Math.floor(Number(l.quantidade)) || 1)),
+      0,
+    ),
   );
 }
 
 export function calcularResumo(linhas: ComponenteLinha[], orcamentoMaximo: number) {
   const selecionadas = linhas.filter((l) => l.selecionado);
-  const base = selecionadas.length > 0 ? selecionadas : linhas;
-  const total = calcularTotalLinhas(base);
+  const total = calcularTotalLinhas(selecionadas);
   const orcamento = centavos(orcamentoMaximo);
   const sobrou = centavos(orcamento - total);
   const passou = centavos(total - orcamento);
@@ -195,7 +413,8 @@ export function getCamposInvalidos(linha: ComponenteLinha): Record<string, boole
   if (!linha.categoria || linha.categoria.trim().length < 2) inv["categoria"] = true;
   if (!linha.marca || linha.marca.trim().length < 2) inv["marca"] = true;
   if (!linha.modelo || linha.modelo.trim().length < 2) inv["modelo"] = true;
-  if (!linha.compatibilidade || linha.compatibilidade.trim().length < 2) inv["compatibilidade"] = true;
+  if (!linha.compatibilidade || linha.compatibilidade.trim().length < 2)
+    inv["compatibilidade"] = true;
   if (!linha.loja || linha.loja.trim().length < 2) inv["loja"] = true;
   if (!linha.quantidade || linha.quantidade < 1) inv["quantidade"] = true;
   return inv;
@@ -287,7 +506,11 @@ export function loadHistorico(): OrcamentoSalvo[] {
         selecionado: item.selecionado ?? false,
         linhas: sanitizarLinhas(item.linhas || []),
       }))
-      .sort((a, b) => new Date(b.data || b.timestamp || 0).getTime() - new Date(a.data || a.timestamp || 0).getTime());
+      .sort(
+        (a, b) =>
+          new Date(b.data || b.timestamp || 0).getTime() -
+          new Date(a.data || a.timestamp || 0).getTime(),
+      );
   } catch {
     return [];
   }
